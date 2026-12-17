@@ -325,6 +325,110 @@ p{font-size:.93em;line-height:1.7;margin:.65em 0;color:#895232}
 #chapterLabel:focus-within{outline:2px solid #169478}
 #chapter{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font:inherit}
 @media(max-width:360px){#chapterLabel{font-size:12px}}
+#studyEntry{touch-action:none;position:relative}
+#studyEntry:after{content:'';position:absolute;right:.95em;top:47%;width:.42em;height:.42em;border:solid #247057;border-width:.16em .16em 0 0;transform:rotate(-45deg)}
+.drawer :is(#rail,#teacher,#stats){visibility:hidden}
+.drawer #overlay{background:transparent;backdrop-filter:none;align-items:end;pointer-events:none}
+.drawer #pop{pointer-events:auto;width:min(100%,980px);height:var(--tray);max-height:var(--tray);border-radius:19px 19px 0 0;border:3px solid #673721;border-bottom:0;box-shadow:inset 0 0 0 2px #fffbe5,inset 0 0 0 4px #e9a762,0 -3px 10px #62260c33;padding:20px 12px max(11px,env(safe-area-inset-bottom));font-size:15px}
+.drawer #pop:not(.mapPop){width:min(100%,540px);padding:25px 20px max(18px,env(safe-area-inset-bottom))}
+#grip{position:absolute;inset:0 0 auto;width:100%;height:22px;display:grid;place-items:center;touch-action:none;cursor:ns-resize}
+#grip:after{content:'';height:5px;width:56px;border-radius:6px;background:#b4794d;box-shadow:0 1px #fff7db}
+#grip:active:after{background:#774124}
+.drawer #close{top:19px;right:6px;width:35px;height:34px;font-size:25px}
+.drawer #pop.mapPop{grid-template-rows:34px 34px minmax(0,1fr) auto;gap:5px}
+.drawer header{--u:min(2.65px,.64vw,.29vh);top:7px}
+.drawer #info{font-size:max(11px,calc(5.5 * var(--u)))}
+.drawer #mapTools{padding:3px 6px}
+.drawer #mapTools button{height:29px}
+.drawer #quote{padding:5px}
+.drawer .float{font-size:max(11px,calc(7 * var(--u)))}
+.drawer.shortStage header,.drawer.shortStage #info{display:none}
+.splitStage:not(.shortStage) #info{height:auto;font-size:clamp(9px,2.55vw,14px);padding:.32em .8em;border-radius:7px;background:#643224ed}
+.drawer #sheet :is(#num,#full){font-size:max(7px,calc(4.6 * var(--u)))}
+#sheet .line{white-space:nowrap}
+.smallScore #sheet #keyLabel{display:none}
+.smallScore #sheet #num,.smallScore #sheet #full{font-size:6.4px}
+.drawer.shortStage .sheet{--u:min(1.7px,calc((100vh - var(--tray) - 16px) / 53));top:9px!important}
+.drawer.shortStage #sheet{left:68%!important}
+.drawer.shortStage #play{left:32%!important}
+.drawer.shortStage #info{left:68%!important}
+@media(max-width:730px){
+ .drawer #pop.mapPop{padding:20px 9px max(9px,env(safe-area-inset-bottom));font-size:14px;grid-template-rows:32px 32px minmax(0,1fr) auto}
+ .drawer #mapTitle{height:25px}
+ .drawer #effect{min-height:34px;line-height:1.22}
+ .drawer #buyRow{margin-top:4px}
+ .drawer #buyRow .btn{padding:8px}
+}
+@media(max-height:700px) and (max-width:730px),(min-width:731px) and (max-height:675px){
+ .drawer #pop.mapPop{padding-top:15px;grid-template-rows:28px 28px minmax(0,1fr) auto;gap:3px}
+ .drawer #close{top:14px;height:30px}
+ #grip{height:17px}
+ .drawer #mapTools{padding:2px 4px}
+ .drawer #mapTools button{height:25px}
+ .drawer #mapTitle{height:22px}
+ .drawer #quote{padding:3px;font-size:12px}
+ .drawer #detail{font-size:13px}
+ .drawer #buyRow .btn{padding:6px;font-size:13px}
+ .drawer #effect{font-size:12px;min-height:30px}
+ .drawer #detail .line{height:21px}
+ .drawer #condition{font-size:12px}
+ .drawer #pop.mapPop #heading{font-size:15px}
+}
+@media(max-height:530px) and (min-width:551px){
+ .drawer #pop.mapPop{font-size:13px;grid-template-rows:28px minmax(0,1fr);grid-template-columns:minmax(0,1fr) minmax(232px,40%);padding:15px 9px max(6px,env(safe-area-inset-bottom));gap:4px 7px}
+ .drawer #close{top:14px;height:30px}
+ #grip{height:17px}
+ .drawer #lanes{gap:3px}
+ .drawer #lanes button{height:23px;font-size:12px;border-width:1px}
+ .drawer #mapTitle{height:20px}
+ .drawer #effect{min-height:29px;line-height:1.16;font-size:12px}
+ .drawer #detail .line{height:19px}
+ .drawer #buyRow{flex-direction:row;gap:6px;margin-top:4px}
+ .drawer #buyRow .btn{font-size:12px;padding:5px 4px}
+ .drawer #purchase{min-width:0;flex:1}
+ .drawer #mapTools{padding:2px 3px}
+ .drawer #mapTools button{height:25px}
+ .drawer #quote{padding:3px;font-size:12px}
+}
+@media(min-width:731px) and (min-height:531px){
+ .drawer #pop.mapPop{grid-template-columns:minmax(0,1fr) minmax(300px,32%);grid-template-rows:34px 34px minmax(0,1fr);gap:7px}
+ .drawer #mapArea{grid-column:1;grid-row:3}
+ .drawer #detail{grid-column:2;grid-row:3;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:8px;padding:6px 8px}
+ .drawer #effect{min-height:44px}
+ .drawer #buyRow{flex-direction:column-reverse;gap:8px}
+ .drawer #purchase{min-width:0}
+ .drawer #mapTitle{gap:7px}
+ .drawer #mapTools #milestone{font-size:12px}
+}
+@media(min-width:731px) and (min-height:531px) and (max-height:684px){
+ .drawer #detail{gap:3px}
+ .drawer #buyRow .btn{padding:8px}
+}
+#keyLabel{font-size:calc(4.4 * var(--u));color:#704126;background:#ffe6a9;line-height:1.45;padding:0 .43em;border-radius:.5em;margin-left:.6em;white-space:nowrap}
+.drawer #keyLabel{font-size:max(7px,calc(4.4 * var(--u)))}
+#offlineExact{font:700 clamp(10px,3vw,13px)/1.4 Consolas,monospace;color:#794324;padding:3px 0 0;overflow-wrap:anywhere;letter-spacing:-.03em}
+#offlineReceipt{font-variant-numeric:tabular-nums}
+#offlineReceipt .line{gap:6px;text-align:left;margin-top:11px}
+#offlineReceipt .line b{text-align:right}
+#offlineReceipt #offlineCap{display:inline-block;margin:0 0 0 4px;font-size:11px;color:#9a521e}
+#offlineReceipt #offlineCap[hidden]{display:none}
+#offlineTrack{border-radius:6px;height:8px;background:#e7bf79;box-shadow:inset 0 2px #bf8246;margin:7px 0}
+#offlineFill{display:block;height:100%;background:#369475;border-radius:6px;min-width:3px}
+#offlineBeats{font-size:12px;font-weight:600;color:#804626}
+#offlineAccounting{font-size:11px;color:#94602f;margin-top:10px}
+@media(max-height:440px) and (min-width:540px){
+ #offlineReceipt[open]{display:grid;grid-template-columns:43% 1fr;align-items:center;gap:6px 18px;width:min(94vw,670px);padding:13px 20px 16px}
+ #offlineReceipt h2,#offlinePurse,#offlineReceipt form{grid-column:1}
+ #offlineReceipt h2{grid-row:1/3;margin:0}
+ #offlinePurse{grid-row:3/6}
+ #offlineReceipt form{grid-row:6/8}
+ #offlineReceipt .line,#offlineAccounting,#offlineTrack,#offlineBeats{grid-column:2;margin:0}
+ #offlineReceipt .line{font-size:12px}
+ #offlineReceipt #offlineCap{display:block;margin:0}
+ #offlineAmount{font-size:18px}
+ #offlineExact{font-size:clamp(9px,1.66vw,12px)}
+ #offlineReceipt .btn{margin:0;width:100%}
+}
 </style></head>
 <body>
 <main id="room">
@@ -335,17 +439,21 @@ p{font-size:.93em;line-height:1.7;margin:.65em 0;color:#895232}
 <button class="wood square" id="sound" aria-label="声音"></button>
 <button class="wood square" id="settings" aria-label="设置和玩法" title="设置和玩法"></button>
 </header>
-<div class="sheet center" id="sheet"><div class="line"><div id="title"></div><div id="num"></div><button id="full" aria-label="查看全谱">全谱</button></div><div id="notes" role="img"></div><div id="progress"></div></div>
+<div class="sheet center" id="sheet"><div class="line"><div id="title"></div><span id="keyLabel"></span><div id="num"></div><button id="full" aria-label="查看全谱">全谱</button></div><div id="notes" role="img"></div><div id="progress"></div></div>
 <button id="play" aria-label="小橘随机弹琴，点击或按空格"><canvas id="piano" width="188" height="46"></canvas><canvas id="cat" width="150" height="94"></canvas></button>
 <button id="teacher" hidden aria-label="历代猫咪"></button><section id="rail" class="center" aria-label="天赋树和转生"></section><div id="fx"></div><div id="info" class="center"></div><section id="stats" class="center" aria-label="练习记录"></section>
 <div id="overlay" hidden><section role="dialog" aria-modal="true" aria-labelledby="heading" class="pop" id="pop"></section></div>
 <div id="toast" role="status"></div>
 <dialog id="offlineReceipt" class="pop" aria-labelledby="offlineTitle" aria-describedby="offlinePurse">
  <h2 id="offlineTitle"></h2>
- <div id="offlinePurse"><b id="offlineAmount"></b><small>已自动入账</small></div>
+ <div id="offlinePurse"><b id="offlineAmount"></b><div id="offlineExact" hidden></div><small>已自动入账</small></div>
  <div class="line">离线时长<b id="offlineTime"></b></div>
- <div class="line">计入收益的时长<b id="offlinePaid"></b></div>
- <p id="offlineCap" hidden>已达本次离线收益上限</p>
+ <div class="line"><span>有效时长<span id="offlineCap" hidden></span></span><b id="offlinePaid"></b></div>
+ <div id="offlineTrack"><span id="offlineFill"></span></div>
+ <div id="offlineBeats"></div>
+ <div class="line">离线每拍乐点<b id="offlineRate"></b></div>
+ <div class="line">到账时余额<b id="offlineBalance"></b></div>
+ <div id="offlineAccounting">按完整拍数结算，乐点总额取整</div>
  <form method="dialog"><button id="offlineOK" class="btn" autofocus>知道了</button></form>
 </dialog>
 </main>
@@ -516,24 +624,43 @@ function drawRoom(){
   let x=119,y=deskY-13;oval(x,y+24,18,4,'#713323');oval(x,y+22,18,3,'#ffe2a7');oval(x+12,y+10,6,7,deep);oval(x+12,y+10,5,6,'#ffeca9');oval(x+12,y+10,3,4,'#ae6237');box(x-12,y,24,23,deep,4);box(x-11,y+1,22,20,'#ffe8b4',4);rect(x+7,y+3,3,15,'#e9ae73');oval(x,y+2,11,3,'#fff1c4');oval(x,y+2,9,2,'#7b3824');oval(x-4,y+11,2,2,'#d95a39');oval(x+1,y+11,2,2,'#d95a39');line(x-4,y+13,x-2,y+15,'#d95a39',2);line(x+1,y+13,x-2,y+15,'#d95a39',2);
  }
 }
+let tallDrawer=false;
+function drawerSize(w,h,tall=tallDrawer){
+ const wide=w>=551&&h<=530;
+ const rest=wide?Math.max(214,Math.round(h*.61)):Math.max(w>730?318:356,Math.round(h*(w>730?.51:.57)));
+ const cap=h-(wide?98:Math.max(157,Math.round(h*.31)));
+ return Math.min(cap,rest+(tall?Math.round(h*.12):0))
+}
 function layout(){
  let w=innerWidth,h=innerHeight;
- side=h<570&&w/h>=1.3;small=side||w/h<1.17||w<735;
+ const tray=drawerOpen(),top=tray?h-drawerSize(w,h):h;
+ room.classList.toggle('drawer',tray);
+ room.classList.toggle('shortStage',tray&&top<155);
+ room.style.setProperty('--tray',px(h-top));
+ side=tray?w/top>1.44||top<272:h<570&&w/h>=1.3;small=tray||side||w/h<1.17||w<735;
+ room.classList.toggle('splitStage',tray&&side);
  let base=side?200:small?312:279;
  u=Math.min(w/(side?336:small?149:319),Math.max(side?1.55:small?1.8:2.02,h/base));
- let height=Math.max(h,Math.ceil(u*base));
+ if(tray)u=side?Math.min(top/(top<155?125:153),w/318):Math.min(w/151,top/207);
+ room.classList.toggle('smallScore',tray&&side&&top>=155&&u<1.34);
+ let height=tray?h:Math.max(h,Math.ceil(u*base));
  H=Math.round(height/u);W=Math.ceil(w/u);
  room.style.setProperty('--u',px(u));room.style.height=px(height);room.classList.toggle('compact',small);
  const extra=H-base;topY=(side?29:small?32:25)+Math.floor(extra*.3);
  B=(side?156:small?206:195)+Math.floor(extra*.76);
+ if(tray){
+  B=Math.floor(top/u)-(side?4:16);
+  topY=side?Math.floor((top/u-50)/2):Math.floor((B-162)*.55+14)
+ }
  deskY=B-21;
- K=side?172:small?Math.min(160,W-4):188;
+ K=tray?154:side?172:small?Math.min(160,W-4):188;
  keysHeight=K*46/188;
  catBottom=B-keysHeight+13;
  $('sheet').style.top=px(topY*u);
  play.style.width=px(K*u);const clickTop=side?B-121:topY+53;play.style.height=px((B-clickTop)*u);play.style.top=px(clickTop*u);
  cat.style.width=px(150*u);cat.style.bottom=px((keysHeight-13)*u);
- info.style.top=px((B+1)*u);room.style.setProperty('--toastY',px((B+7.4)*u));room.style.setProperty('--toastX',px(w/2-(side?76*u:0)));
+ const infoY=tray&&side?(topY+60)*u:(B+1)*u;
+ info.style.top=px(infoY);room.style.setProperty('--toastY',px(infoY+6.4*u));room.style.setProperty('--toastX',px(w/2-(side?76*u:0)));
  stats.style.top=px((side?topY+61:B+38)*u);
  rail.style.top=px((B+15)*u);rail.style.left=side?px(w/2-76*u):'50%';
  const teacher=$('teacher');
@@ -541,15 +668,34 @@ function layout(){
  teacher.style.width=px(20*u);teacher.style.top=px((catBottom-51)*u);
  for(const el of [stats,$('sheet')])el.style.left=side?px(w/2+91*u):'50%';
  for(const el of [play,info])el.style.left=side?px(w/2-76*u):'50%';
+ if(tray&&side){
+  info.style.left=px(w/2+82*u);
+  $('sheet').style.left=info.style.left;
+  room.style.setProperty('--toastX',info.style.left)
+ }
  drawRoom()
 }
 
 let last=-2000,key=-1,correct=false,comboAt=-5000,lPaw=50,rPaw=100,lastLeft=-1e4,lastRight=-1e4,blinkAt=1950;
-// 低音 sol 所在乐句把琴键范围移到 G3–G4，其余用 C4–C5。
-const regular={min:60,whites:[0,2,4,5,7,9,11,12],blacks:[1,2,4,5,6]};
-const low={min:55,whites:[0,2,4,5,7,9,10,12],blacks:[1,2,4,5,7]};
+// 每一世的键盘都从白键起止，黑键位置由真实半音推导。旧曲中的低音 Sol 使用低音区。
+const regular=makeKeyboard(60,72);
+function makeKeyboard(min,max){
+ const whites=[],blacks=[];
+ for(let midi=min;midi<=max;midi++){
+  if([1,3,6,8,10].includes(midi%12))blacks.push(whites.length);
+  else whites.push(midi-min)
+ }
+ return {min,whites,blacks,count:max-min+1}
+}
+const manuals=[regular,makeKeyboard(60,74),makeKeyboard(60,76),makeKeyboard(57,74),makeKeyboard(55,74),
+ makeKeyboard(55,76),makeKeyboard(53,76),makeKeyboard(53,77),makeKeyboard(53,79)];
+const bassManuals=[makeKeyboard(55,67),makeKeyboard(53,67),makeKeyboard(55,71),makeKeyboard(55,72)];
+const keysInLife=life=>manuals[Math.min(life,manuals.length-1)].count;
+const keyCount=()=>keysInLife(state.life);
 function register(song,bar){
- return song.notes.slice(bar.start,bar.start+bar.size).some(x=>x.n===0)?low:regular
+ const stage=Math.min(state.life,manuals.length-1);
+ if(bassManuals[stage]&&song.notes.slice(bar.start,bar.start+bar.size).some(x=>x.n===0))return bassManuals[stage];
+ return manuals[stage]
 }
 function keyboard(){
  const song=music?songs[music.id]:currentSong();
@@ -562,8 +708,8 @@ function keyPress(midi,hit){
  key=range.whites.indexOf(semitone);
  if(key<0)key=range.whites.findIndex(k=>k>semitone)-.5;
  const t=performance.now();last=t;correct=hit;
- const x=75+(key-3.5)*(K/188*20);
- if(key<4){lPaw=Math.max(11,x);lastLeft=t}else{rPaw=Math.min(139,x);lastRight=t}
+ const x=75+((key+.5)/range.whites.length-.5)*160*K/188;
+ if(x<75){lPaw=Math.max(11,x);lastLeft=t}else{rPaw=Math.min(139,x);lastRight=t}
 }
 
 function paintCat(t,kind=breed(),surface=cat){
@@ -654,15 +800,18 @@ function paintKeys(t){
  let pressed=t-last<170;
  box(0,1,188,45,ink,4);box(2,3,184,40,'#a04e2d');box(3,4,182,35,'#d27d3f');rect(5,4,178,2,'#ffc473');
  rect(9,7,170,34,'#713520');rect(12,6,164,34,'#421f19');rect(14,6,160,2,'#c95031');
- for(let i=0;i<8;i++){
-  let x=14+i*20,on=pressed&&i===key,dy=on?2:0;
-  box(x,8,19,31,on?'#c88f4b':'#e9b577',1);
-  box(x,8,19,28+dy,on?(correct?'#77dfb5':'#ffcd63'):'#fff8db',1);rect(x,8,19,2,on?'#df9d4a':'#ffdf9e');rect(x+1,34+dy,17,1,on?'#ffffffaa':'#fff');
-  if(on){oval(x+8,31+dy,2,1,ink);rect(x+10,25+dy,1,7,ink);rect(x+11,25+dy,2,2,ink)}
+ const range=pressed?lastRange:keyboard(),width=160/range.whites.length;
+ const edge=i=>14+Math.round(i*width);
+ for(let i=0;i<range.whites.length;i++){
+  let x=edge(i),w=edge(i+1)-x-1,on=pressed&&i===key,dy=on?2:0;
+  box(x,8,w,31,on?'#c88f4b':'#e9b577',1);
+  box(x,8,w,28+dy,on?(correct?'#77dfb5':'#ffcd63'):'#fff8db',1);rect(x,8,w,2,on?'#df9d4a':'#ffdf9e');rect(x+1,34+dy,w-2,1,on?'#ffffffaa':'#fff');
+  if(on){let m=x+Math.floor(w/2);oval(m-1,31+dy,2,1,ink);rect(m+1,25+dy,1,7,ink);rect(m+2,25+dy,2,2,ink)}
  }
- for(let i of (pressed?lastRange:keyboard()).blacks){
-  let x=14+i*20-5;rect(x+1,8,11,17,'#50291f55');box(x,8,10,16,'#351f21',1);rect(x+1,8,8,13,'#573438');rect(x+2,9,1,10,'#8e5650');rect(x+2,20,6,1,'#935951')
-  if(pressed&&key===i-.5){rect(x+1,8,8,14,'#a85e30');rect(x+2,9,6,12,'#e89139');rect(x+2,19,6,2,'#ffdc7a')}
+ for(let i of range.blacks){
+  let w=Math.round(width*.52),x=edge(i)-Math.ceil(w/2);
+  rect(x+1,8,w+1,17,'#50291f55');box(x,8,w,16,'#351f21',1);rect(x+1,8,w-2,13,'#573438');rect(x+2,9,1,10,'#8e5650');rect(x+2,20,w-4,1,'#935951')
+  if(pressed&&key===i-.5){rect(x+1,8,w-2,14,'#a85e30');rect(x+2,9,w-4,12,'#e89139');rect(x+2,19,w-4,2,'#ffdc7a')}
  }
  for(let x of [6,181]){rect(x-1,10,3,26,'#984125');rect(x,10,1,26,'#ffba5c');for(let y of [12,34]){oval(x,y,2,2,deep);oval(x,y,1,1,'#ffcf71')}}
  rect(6,41,176,1,'#f6a749');meter(t)
@@ -677,10 +826,12 @@ function motes(t){
 // 数字代表音级，0 是低音 sol，8 是高音 do。每对字符串分别是旋律和拍长。
 const twinkle=[['1155665','2222224','1144511'],['4433221','2222224','4411551']];
 const middle=[['5544332','2222224','5144115'],['5544332','2222224','5144115']];
+// 先练四音动机和三音应答，最后两句再弹完整的七音。旋律、时值、伴奏与存档音序不变。
+const opening=[...twinkle,...middle].flatMap(parts=>[parts.map(part=>part.slice(0,4)),parts.map(part=>part.slice(4))]);
 const joyA=['33455432','22222222','11551155'],joyB=['1123322','2222314','1155115'],joyC=['1123211','2222314','1155511'];
 const bellA=[['333333','112112','111111'],['35123','11114','11111']];
 const originals=[
- ['小星星',132,[...twinkle,...middle,...twinkle]],
+ ['小星星',132,[...opening,...twinkle]],
  ['两只老虎',114,[['12311231','22222222','15111511'],['345345','224224','115115'],['565431','111122','441151'],['565431','111122','441151'],['101101','224224','151151']]],
  ['伦敦桥',110,[['5654345','3122224','1111511'],['234345','224224','555111'],['5654345','3122224','1111511'],['2531','2248','5511']]],
  ['欢乐颂',134,[joyA,joyB,joyA,joyC,['22312','22112','55115'],['34312','11112','15115'],['3432120','1111224','1555515'],joyA,joyC]],
@@ -875,8 +1026,8 @@ const lessons=[
  ['轻巧触键',[320000000],'自动节拍',4],
  ['节奏律动',[380000000],'自动节拍',4]
  ],[
- ['起句记忆',[120000,1200000],'前三音权重',3,{hits:22}],
- ['旋律记忆',[3500000,37000000],'第四音起权重',4,{pairs:3}],
+ ['起句记忆',[390,28000],'前三音权重',8,{hits:4}],
+ ['旋律记忆',[8500,1200000],'第四音起权重',4,{pairs:2}],
  ['分句练习',[250000000,1300000000],'全部音权重',2,{pairs:18}],
  ['背谱练习',[23000000000,42000000000],'全部音权重',3,{pairs:60}],
  ['旋律大师',[140000000000],'全部音权重',2,{pairs:160}],
@@ -973,7 +1124,10 @@ function train(){
   if(n.b===2)pulses[n.kind]=(pulses[n.kind]||0)+n.value;
   else effects[n.kind]+=n.value
  }
- training={ranks:state.ranks,life:state.life,basic,advanced,open,effects,ear,pulses:Object.entries(pulses)}
+ // 以本世还没学完的最低标价为界，固定昂贵目标不会抬高喝彩。
+ let floorPrice=Infinity;
+ for(const n of open)if(state.ranks[n.id]<cap(n.id))floorPrice=Math.min(floorPrice,cost(n.id));
+ training={ranks:state.ranks,life:state.life,basic,advanced,open,effects,ear,floorPrice,pulses:Object.entries(pulses)}
 }
 function practice(){
  if(!training||training.ranks!==state.ranks||training.life!==state.life)train();
@@ -1044,7 +1198,11 @@ function incomeChange(next=-1,permanent=-1){
 const offlineRate=()=>earn(true)*(100+bonus(42)+bonus(44)+specialty('离线'))/100;
 // 仅按实际弹出的音计数。每 20 拍自动结算一次，手动参与 3 拍即可翻倍。
 const cheerBeats=20,cheerTaps=3;
-const cheerValue=taps=>Math.round(earn(true)*10*(1+specialty('喝彩')/100))*(taps>=cheerTaps?2:1);
+function cheerValue(taps){
+ const bonusPay=earn(true)*2*(1+specialty('喝彩')/100);
+ const single=round2(Math.min(bonusPay,practice().floorPrice/10));
+ return taps>=cheerTaps?round2(2*single):single
+}
 // 本拍只发当前档奖励，整句优先。此前已拿到的连对奖励不会因失败被收回。
 function payout(auto,chain,complete){
  const chainBoost=bonus(51)+bonus(53)+state.talents[1]*2+specialty('连对')+(chain===1?specialty('起音'):chain>=3?specialty('收尾'):0);
@@ -1053,6 +1211,7 @@ function payout(auto,chain,complete){
  for(const [period,rate] of practice().pulses)if((state.attempts+1)%period===0)pulse+=rate;
  return round2(earn(auto)*(1+pulse/100)+extra*incomeFactor())
 }
+let consecutive=0;
 function recordBeat(hit,auto,slot,size){
  const notes=payout(auto,hit?slot+1:0,hit&&slot+1===size);
  if(!auto)state.handBeats=Math.min(cheerTaps,state.handBeats+1);
@@ -1061,13 +1220,14 @@ function recordBeat(hit,auto,slot,size){
  if(cheer)state.handBeats=0;
  state.money=round2(state.money+notes+cheer);
  if(state.plays!==null)state.plays++;
+ consecutive=hit?consecutive+1:0;
  if(hit){
   state.hits++;if(slot===1)state.pairs++;if(slot>=3)state.late++;
-  state.bestChain=Math.max(state.bestChain,slot+1)
+  state.bestChain=Math.max(state.bestChain,consecutive)
  }
  return {notes,cheer}
 }
-// 乐理、听觉与记忆按实际音区、音程和句内位置加权。其余十二个键各占 10。
+// 乐理、听觉与记忆按实际音区、音程和句内位置加权。其余琴键各占 10。
 function fits(effect,song,bar,slot){
  const pos=bar.start+slot,degree=song.notes[pos].n;
  // 记谱值 0 是 G3，和 C4 相距三个自然音阶。
@@ -1112,8 +1272,31 @@ function fits(effect,song,bar,slot){
  }
  return false
 }
-// 按各册的乐句长度和音型分布校准。难度只折算天赋权重，未学习时仍是 13 键等概率。
-const difficulty=[1,1.32,1.39,1.5,1.62,1.76,1.90,2.20,2.42];
+// 按曲目折算已学天赋的权重。各句从头重弹，增加一音的期望拍数为 (之前的期望拍数 + 1) / 本音命中率。
+// 以本册天赋全满为基准逐曲反算系数，短乐句也有挑战。系数固定，与玩家已经试过多少次无关。
+const difficulty=[
+ [0.6729,1.5194,2.127,1.778,2.2612],
+ [0.7073,1.5181,1.926,2.1672,2.1579],
+ [0.6913,1.3099,1.8885,1.9639,1.8988],
+ [0.7402,1.413,1.7118,1.9968,1.9783],
+ [0.6891,1.2784,1.5902,1.7718,1.882],
+ [0.63,1.1946,1.5427,1.7512,1.8509],
+ [0.6081,1.1366,1.4696,1.685,1.8034],
+ [0.6534,1.2203,1.56,1.7689,1.8641],
+ [0.6286,1.1748,1.5073,1.6974,1.8219],
+ // 第十世起曲集轮换，保留 27 键和全部天赋册。
+ [1.1111,1.7971,2.5855,1.9032,2.1717],
+ [0.9962,1.7463,2.0212,2.3102,2.2414],
+ [0.9079,1.4585,2.0395,2.0725,2.0151],
+ [0.87,1.4869,1.7318,2.0299,1.9749],
+ [0.7957,1.3521,1.6444,1.8138,1.9182],
+ [0.7062,1.2658,1.6097,1.8173,1.9134],
+ [0.6621,1.1898,1.5245,1.7426,1.862],
+ [0.6662,1.2214,1.5591,1.7571,1.8596],
+ [0.6286,1.1748,1.5073,1.6974,1.8219]
+];
+const songLevels=['入门','基础','进阶','挑战','压轴'];
+const songIndex=new Map(songs.map((song,i)=>[song,i]));
 function weight(song,bar,slot,preview=-1){
  let extra=0;
  function contribution(n){
@@ -1122,17 +1305,22 @@ function weight(song,bar,slot,preview=-1){
  }
  for(const n of practice().ear)extra+=lv(n.id)*contribution(n);
  if(preview>=0)extra+=contribution(nodes[preview]);
- return extra/difficulty[lastPage(state.life)]
+ // 记忆只在本句已经弹对的前缀上生效。失误后从第一音重新计算，不跨句累计权重。
+ extra+=Math.min(slot,3)*20*(lv(27)+Number(preview===27));
+ extra+=Math.max(0,Math.min(slot-3,3))*15*(lv(28)+Number(preview===28));
+ const index=songIndex.get(song);
+ return extra/difficulty[Math.floor(index/5)+(state.life>=9?9:0)][index%5]
 }
 function drawKey(base,target,extra){
- let draw=Math.random()*(130+extra);
- for(let midi=base;midi<base+13;midi++){
+ const count=keyCount();
+ let draw=Math.random()*(count*10+extra);
+ for(let midi=base;midi<base+count;midi++){
   draw-=10+(midi===target?extra:0);
   if(draw<0)return midi
  }
- return base+12
+ return base+count-1
 }
-const odds=extra=>(100*(10+extra)/(130+extra)).toFixed(2)+'%';
+const odds=extra=>(100*(10+extra)/(keyCount()*10+extra)).toFixed(2)+'%';
 function activeBar(){
  const song=currentSong();return song.bars[song.notes[Math.min(state.pos,len()-1)].bar]
 }
@@ -1145,6 +1333,73 @@ function locate(b,i){
 }
 const spots=nodes.map(n=>locate(n.b,n.i));
 let mapView=null;
+// 抽屉手势只在入口与拉手生效，图内的指针继续交给平移和缩放。
+function bindStudyEntry(){
+ const entry=$('studyEntry');
+ entry.setAttribute('aria-controls','pop');entry.setAttribute('aria-expanded','false');
+ entry.title='点击或向上滑动查看天赋';
+ entry.onclick=()=>{if(!dialog)studyMenu()};
+ for(const region of [entry,stats]){
+  let start=null;
+  region.style.touchAction='none';
+  region.onpointerdown=e=>{
+   if(e.button||!e.isPrimary)return;
+   start=e.clientY;
+   if(e.pointerType==='mouse')e.target.setPointerCapture(e.pointerId)
+  };
+  region.onpointerup=e=>{
+   if(e.isPrimary&&start!==null&&start-e.clientY>30&&!dialog)studyMenu();
+   start=null
+  };
+  region.onpointercancel=()=>{start=null}
+ }
+}
+function slideTray(from,to,done){
+ const pop=$('pop');
+ slide?.cancel();pop.style.transform='';
+ if(!pop.animate||matchMedia('(prefers-reduced-motion: reduce)').matches){done?.();return}
+ slide=pop.animate([{transform:'translateY('+from+'px)'},{transform:'translateY('+to+'px)'}],{duration:to?145:220,easing:'cubic-bezier(.2,.72,.22,1)'});
+ slide.onfinish=()=>{slide=null;done?.()}
+}
+function closeDrawer(){
+ const pop=$('pop');
+ slideTray(Math.max(0,pop.getBoundingClientRect().top-innerHeight+pop.offsetHeight),pop.offsetHeight,hide)
+}
+function bindDrawer(opening){
+ const grip=$('grip'),pop=$('pop');
+ let y=null,distance=0,moved=false;
+ function resize(tall){
+  const before=pop.getBoundingClientRect().top;
+  tallDrawer=tall;layout();
+  grip.setAttribute('aria-expanded',String(tall));
+  if(mapView)centerMap(mapView.id,mapView.overview);
+  pop.style.transform='';
+  slideTray(Math.max(0,before-pop.getBoundingClientRect().top),0)
+ }
+ grip.setAttribute('aria-expanded',String(tallDrawer));
+ grip.onclick=e=>{if(!e.detail||!moved)resize(!tallDrawer)};
+ grip.onpointerdown=e=>{
+  if(!e.isPrimary||e.button)return;
+  slide?.cancel();grip.setPointerCapture(e.pointerId);y=e.clientY;distance=0;moved=false
+ };
+ grip.onpointermove=e=>{
+  if(y===null||!e.isPrimary)return;
+  distance=e.clientY-y;
+  if(Math.abs(distance)>6)moved=true;
+  if(moved)pop.style.transform='translateY('+px(Math.max(-7,distance<0?distance*.12:distance))+')'
+ };
+ grip.onpointerup=e=>{
+  if(y===null||!e.isPrimary)return;
+  y=null;
+  if(distance>=(tallDrawer?88:38))return closeDrawer();
+  if(moved)resize(distance<-18?true:distance>18?false:tallDrawer)
+ };
+ grip.onpointercancel=()=>{y=null;pop.style.transform=''};
+ if(opening){
+  if(document.activeElement?.matches(':focus-visible'))$('close').focus({preventScroll:true});
+  slideTray(pop.offsetHeight,0)
+ }
+}
 function studyMenu(requested){
  if(music)return;
  const id=requested??focusGoal();
@@ -1200,7 +1455,7 @@ function studyMenu(requested){
   el.onfocus=e=>{if(el.matches(':focus-visible'))pickNode(n.id,true)};
   world.append(el)
  }
- $('close').ariaLabel='继续练琴';
+ $('close').ariaLabel='收起天赋树';
  $('goPermanent').onclick=()=>tree();
  $('purchase').onclick=buySelected;
  $('nextGoal').onclick=()=>pickNode(Number($('nextGoal').dataset.node),true);
@@ -1211,14 +1466,15 @@ function studyMenu(requested){
  $('inMap').onclick=()=>zoomMap(1.22);
  $('outMap').onclick=()=>zoomMap(1/1.22);
  bindMap(windowEl);refreshMap();
- centerMap(nodes[id].i===0?-1:id);
+ centerMap(nodes[id].i===0&&windowEl.clientHeight>=250?-1:id);
 }
 function centerMap(id=-1,all=false){
  const v=mapView,area=$('mapWindow');
  if(!v||!area)return;
  const w=area.clientWidth,h=area.clientHeight;
  v.overview=all;
- v.z=all?Math.min(w/1370,h/1320):Math.min(1.15,Math.max(.75,Math.min((w-10)/325,(h-10)/290)));
+ v.z=all?Math.min(w/1370,h/1320):Math.min(1.15,(h-8)/82,Math.max(.88,Math.min((w-10)/325,(h-10)/290)));
+ v.z=Math.max(.06,v.z);
  const p=spots[id]||{x:0,y:0};v.x=-p.x*v.z;v.y=-p.y*v.z;
  $('fitMap').textContent=all?'返回':'全览';renderMap()
 }
@@ -1230,7 +1486,7 @@ function renderMap(){
  world.classList.toggle('tiny',v.z<.56)
 }
 function zoomMap(factor,x=0,y=0){
- const v=mapView,z=Math.max(.2,Math.min(1.85,v.z*factor)),ratio=z/v.z;
+ const v=mapView,z=Math.max(.06,Math.min(1.85,v.z*factor)),ratio=z/v.z;
  v.x=x+(v.x-x)*ratio;v.y=y+(v.y-y)*ratio;v.z=z;
  v.overview=z<.56;$('fitMap').textContent=v.overview?'返回':'全览';renderMap()
 }
@@ -1276,6 +1532,8 @@ function pickNode(id,jump){
 function describe(n){
  const {effect,value,id}=n;
  if(id===AUTO)return effect;
+ if(id===27)return '每级前三音权重 +8。本句每连对一音，后续音权重 +20，最多 +60。';
+ if(id===28)return '每级第四音起权重 +4。从第四连起，每连对一音再加 15，最多 +45。';
  if(id===41&&!lv(41))return '离开琴房也能赚乐点 · 解锁 60 分钟离线收益';
  if(n.page&&!advancedAccuracy(n.b)){
   const titles={每拍:'每拍收入',离线:'离线收入',手弹:'手弹收入',连对:'连对奖励',整句:'整句奖励',喝彩:'喝彩',起音:'首音奖励',收尾:'三、四连奖励'};
@@ -1364,11 +1622,11 @@ function buySelected(){
 }
 
 const KEY='orange.cat.piano.v1';
-const defaults=()=>({version:6,ranks:Array(nodes.length).fill(0),goal:AUTO,pinned:false,hits:0,pairs:0,late:0,bestChain:0,best:Array(songs.length).fill(0),library:[],set:[0,1,2,3,4],plays:0,id:0,pos:0,money:0,won:0,mute:false,at:Date.now(),attempts:0,handBeats:0,auto:true,run:0,life:0,points:0,talents:[0,0,0],misses:0});
+const defaults=()=>({version:7,ranks:Array(nodes.length).fill(0),goal:AUTO,pinned:false,hits:0,pairs:0,late:0,bestChain:0,best:Array(songs.length).fill(0),library:[],set:[0,1,2,3,4],plays:0,id:0,pos:0,money:0,won:0,mute:false,at:Date.now(),attempts:0,handBeats:0,auto:true,run:0,life:0,points:0,talents:[0,0,0],misses:0});
 let state=defaults(),canSave=true,restored=false;
 function readSave(raw){
  const s=JSON.parse(raw);
- if(!s||(s.version!==undefined&&(!Number.isInteger(s.version)||s.version<1||s.version>6))||!songs[s.id])throw Error('save');
+ if(!s||(s.version!==undefined&&(!Number.isInteger(s.version)||s.version<1||s.version>7))||!songs[s.id])throw Error('save');
  const v={...defaults(),...s};if(!s.version||s.version===1){
   v.run=s.won;
   // 旧版中途继续时不把半首的试弹次数当作整曲纪录。
@@ -1413,18 +1671,20 @@ function readSave(raw){
   if(!Array.isArray(s.ranks)||s.ranks.length!==pageSize)throw Error('tree');
   v.ranks=s.ranks.concat(Array(nodes.length-pageSize).fill(0))
  }
- v.version=6;
+ // 旧版第一首尚未收录整句时，四连纪录必然是开头四音。只迁移能确定已连续弹对的片段。
+ if(s.version===6&&v.life===0&&v.run===0&&v.id===0&&v.set[0]===0&&v.pos===0&&v.bestChain>=4&&v.hits>=4)v.pos=4;
+ v.version=7;
  if(!Array.isArray(v.ranks)||v.ranks.length!==nodes.length||v.ranks.some((x,i)=>!Number.isSafeInteger(x)||x<0||x>cap(i)||(x&&nodes[i].page>lastPage(v.life))||(x&&nodes[i].parent>=0&&!v.ranks[nodes[i].parent])))throw Error('tree');
  if(!Number.isInteger(v.goal)||!nodes[v.goal]||nodes[v.goal].page>lastPage(v.life)){v.goal=AUTO;v.pinned=false}
  if(!Number.isInteger(v.handBeats)||v.handBeats<0||v.handBeats>Math.min(cheerTaps,v.attempts%cheerBeats))v.handBeats=0;
  return v
 }
-let migrated=false;
+let migrated=false,keptOpening=false;
 try{
  const raw=localStorage.getItem(KEY);
  if(raw){
-  if(JSON.parse(raw)?.version>6)canSave=false;
-  else{state=readSave(raw);migrated=(JSON.parse(raw).version||1)<6}
+  if(JSON.parse(raw)?.version>7)canSave=false;
+  else{state=readSave(raw);keptOpening=state.pos===4&&JSON.parse(raw).pos===0;migrated=(JSON.parse(raw).version||1)<7}
  }
 }catch{
  try{state=readSave(localStorage.getItem(KEY+'.bak'));restored=true}catch{canSave=false}
@@ -1436,9 +1696,9 @@ function storeGame(){
   const old=localStorage.getItem(KEY);
   if(old&&!restored){
    const oldState=JSON.parse(old);
-   if(oldState.version>6){canSave=false;toast('发现新版存档，已暂停写入');return}
+   if(oldState.version>7){canSave=false;toast('发现新版存档，已暂停写入');return}
    if(oldState.life>state.life){canSave=false;toast('另一页面已转生，请刷新');return}
-   if(oldState.version!==6)localStorage.setItem(KEY+'.prior',old);
+   if(oldState.version!==7)localStorage.setItem(KEY+'.prior',old);
    localStorage.setItem(KEY+'.bak',old)
   }
   localStorage.setItem(KEY,JSON.stringify(state));restored=false
@@ -1470,32 +1730,58 @@ state.pos=currentSong().bars.reduce((p,b)=>b.start+b.size<=state.pos?b.start+b.s
 delete state.miss;
 
 function catchUp(){
- const away=Math.max(0,(Date.now()-state.at)/1000),limit=60*offlineMinutes();
+ const away=Math.max(0,Math.floor((Date.now()-state.at)/1000)),limit=60*offlineMinutes();
  const secs=Math.min(limit,away);
  if(!state.auto||secs<5||state.pos===len()||!speed())return;
- const gain=Math.floor(Math.floor(secs*speed())*offlineRate());
+ const bpm=baseSpeed(),beats=Math.floor(secs*bpm/60),rate=offlineRate();
+ // 每拍保留四位（基础两位 × 百分比），最后才对整笔收益取整。
+ const units=Math.round(rate*10000);
+ const gain=Number.isSafeInteger(units*beats)?Math.floor(units*beats/10000):Math.floor(beats*rate);
  state.money=round2(state.money+gain);storeGame();
- return {gain,away,secs,capped:away>=limit}
+ return {gain,away,secs,beats,bpm,rate,limit,balance:state.money}
 }
 function timeAway(seconds){
  const h=Math.floor(seconds/3600),m=Math.floor(seconds/60)%60,s=Math.floor(seconds)%60;
  return [h&&h+' 小时',m&&m+' 分钟',s&&s+' 秒'].filter(Boolean).join(' ')
 }
 // 结算先落盘，弹窗只展示结果。独立于琴房菜单，关闭后可继续查看原来的天赋节点。
-function showReceipt({gain,away,secs,capped}){
+let receiptFrame;
+const grouped=n=>n.toLocaleString('zh-CN',{maximumFractionDigits:2});
+function showReceipt({gain,away,secs,beats,bpm,rate,limit,balance}){
  const receipt=$('offlineReceipt');
  $('offlineTitle').replaceChildren(portrait(state.life),catName()+'的离线收益');
- $('offlineAmount').replaceChildren(icon('coin'),'+'+(gain<1e7?gain.toLocaleString('zh-CN'):amount(gain))+' 乐点');
- $('offlineAmount').title=gain.toLocaleString('zh-CN')+' 乐点';
+ const value=document.createElement('span');
+ $('offlineAmount').replaceChildren(icon('coin'),value,'乐点');
+ const exact=grouped(gain);
+ $('offlineExact').textContent=(Number.isSafeInteger(gain)?'':'约 ')+exact;
+ $('offlineExact').hidden=gain<1e6;
+ $('offlineAmount').title=exact+' 乐点';
  $('offlineTime').textContent=timeAway(away);
  $('offlinePaid').textContent=timeAway(secs);
- $('offlineCap').hidden=!capped;
- if(!receipt.open)receipt.showModal()
+ $('offlineCap').hidden=away<limit;
+ $('offlineCap').textContent='已达 '+timeAway(limit)+' 上限';
+ $('offlineBeats').textContent=bpm+' 拍/分 × '+timeAway(secs)+' · '+grouped(beats)+' 拍';
+ $('offlineRate').textContent=rate<1e9?rate.toLocaleString('zh-CN',{maximumFractionDigits:4}):'约 '+amount(rate);
+ $('offlineBalance').textContent=balance<1e12?grouped(balance):'约 '+amount(balance);
+ $('offlineRate').title=grouped(rate);$('offlineBalance').title=grouped(balance);
+ $('offlineFill').style.width=(100*secs/limit)+'%';
+ if(!receipt.open)receipt.showModal();
+ receipt.scrollTop=0;
+ // 先结算后播动画，跳过动画、重复切后台、提前关闭都不会再发钱。
+ cancelAnimationFrame(receiptFrame);
+ const start=performance.now(),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function countUp(t){
+  const progress=reduce?1:Math.min(1,Math.max(0,t-start)/680);
+  const shown=progress>=1?gain:Math.floor(gain*(1-(1-progress)**3));
+  value.textContent='+'+(gain>=1e6?amount(shown):grouped(shown));
+  if(progress<1&&receipt.open)receiptFrame=requestAnimationFrame(countUp)
+ }
+ countUp(start)
 }
 function toast(str){clearTimeout(toastJob);$('toast').textContent=str;toastJob=setTimeout(()=>$('toast').textContent='',1850)}
 function floatText(str,good,coin=false){
  const el=document.createElement('div');el.className='float'+(good?' hit':'');
- let dir=(key<4?-1:1);let prior=$('fx').querySelector('[data-dir="'+dir+'"]');if(prior)prior.remove();el.dataset.dir=dir;
+ let dir=(key+.5<lastRange.whites.length/2?-1:1);let prior=$('fx').querySelector('[data-dir="'+dir+'"]');if(prior)prior.remove();el.dataset.dir=dir;
  el.style.left=px(innerWidth/2-(side?76*u:0)+dir*u*(str.length>6?28:43));el.style.translate='-50% 0';
  el.style.top=px((catBottom-16-Math.random()*13)*u);
  if(coin)el.append(icon('coin'));el.append(str);$('fx').append(el);setTimeout(()=>el.remove(),870)
@@ -1543,6 +1829,8 @@ function score(){
  const id=song.notes[Math.min(song.notes.length-1,active)].bar,bar=song.bars[id];
  const done=music?id:phraseCount();
  const title=song.name;
+ $('keyLabel').textContent=music?'演奏':keyCount()+' 键';
+ $('keyLabel').title='第 '+(state.id+1)+' 首 · '+songLevels[state.id];
  if($('title').textContent!==title)$('title').replaceChildren(icon('star'),title);
  $('num').textContent=music?'演奏中':'已收录 '+done+' / '+song.bars.length+' 句';
  $('full').hidden=!!music;
@@ -1555,7 +1843,7 @@ function sheetFlash(type){
  flashJob=setTimeout(()=>delete $('sheet').dataset.flash,type==='miss'?240:530)
 }
 function fullScore(){
- if(dialog||music)return;
+ if((dialog&&!drawerOpen())||music)return;
  const s=currentSong(),done=phraseCount();
  modal('full',s.name,'<div id="allMusic"></div><p>连续弹对整句才收录，弹错只重来这一句。</p><div class="actions"><button id="back" class="btn">继续练琴</button></div>');
  $('allMusic').innerHTML=s.bars.map((b,i)=>'<div class="phrase '+(i<done?'kept':i===done?'now':'')+'"><b>第'+(i+1)+'句　'+(i<done?'已收录':i===done?'练习中':'')+'</b>'+staff(s,b,i===done?streak:-1,i<done)+'</div>').join('');
@@ -1620,7 +1908,8 @@ function updateRail(){
  $('perNote').textContent='+'+amount(automatic?perSecond():earn(false));
  $('noteType').textContent=automatic?'自动每秒':'手动每拍';
  $('tries').textContent=amount(state.attempts);
- $('bestHits').textContent=state.bestChain+' 音';
+ $('bestHits').textContent=consecutive+' / '+state.bestChain;
+ $('bestHits').classList.toggle('green',consecutive>=2);
  const countInRound=state.attempts%cheerBeats,boosted=state.handBeats>=cheerTaps;
  $('cheerBar').classList.toggle('boosted',boosted);
  $('cheerPrize').textContent='喝彩 +'+amount(cheerValue(state.handBeats));
@@ -1646,32 +1935,45 @@ function updateRail(){
 }
 function buildRail(){
  rail.innerHTML='<button class="power" id="studyEntry"><b id="studyTitle"></b><small id="studyText"></small></button><button class="power" id="life"><span></span><b id="lifeTitle"></b><small id="lifeText"></small></button>';
- $('studyEntry').prepend(icon('book'));$('studyEntry').onclick=()=>studyMenu();$('life').onclick=lifeMenu;
+ $('studyEntry').prepend(icon('book'));bindStudyEntry();$('life').onclick=lifeMenu;
  stats.innerHTML='<div id="metrics"></div>'+
-  '<div id="cheerBar" title="每 20 拍获得一次喝彩。手动弹琴 3 拍可让本轮奖励翻倍，弹错也算。"><b id="cheerPrize"></b><span id="cheerTrack"><span id="cheerFill"></span><span id="cheerCount"></span></span><span id="cheerTaps"></span></div>'+
+  '<div id="cheerBar" title="每 20 拍一次喝彩，基础奖励为 2 拍收入，单倍最多为本世未学满天赋最低价格的 10%。手弹 3 拍翻倍，弹错也算。"><b id="cheerPrize"></b><span id="cheerTrack"><span id="cheerFill"></span><span id="cheerCount"></span></span><span id="cheerTaps"></span></div>'+
   '<button id="goal"><span class="line"><b id="goalName"></b><span id="goalHint"></span></span><span class="meter"><span id="goalFill"></span></span><span id="goalAction"><b id="goalVerb"></b><b id="goalPrice"></b></span></button>';
  $('cheerBar').prepend(icon('gold'));
- for(const [pic,name,id] of [['coin','手动每拍','perNote'],['paw','本世试弹','tries'],['star','最佳连对','bestHits']]){
+ for(const [pic,name,id] of [['coin','手动每拍','perNote'],['paw','本世试弹','tries'],['star','连对 / 最佳','bestHits']]){
   const metric=document.createElement('div');metric.className='metric';metric.append(icon(pic));metric.insertAdjacentHTML('beforeend','<small>'+name+'</small><b id="'+id+'"></b>');$('metrics').append(metric)
  }
  $('perNote').previousElementSibling.id='noteType';
  $('goalPrice').before(icon('coin'));
  const goal=$('goal');
- let pressed;
- goal.onpointerdown=()=>{pressed=goal.dataset.id};
- goal.onpointercancel=()=>{pressed=undefined};
+ let pressed,handledTouch=false;
+ goal.onpointerdown=e=>{
+  if(!e.isPrimary||e.button)return;
+  handledTouch=false;
+  pressed={id:Number(goal.dataset.id),x:e.clientX,y:e.clientY}
+ };
+ goal.onpointercancel=()=>{pressed=null};
+ goal.onpointerup=e=>{
+  if(!e.isPrimary||e.pointerType!=='touch'||!pressed)return;
+  handledTouch=true;
+  if(Math.hypot(e.clientX-pressed.x,e.clientY-pressed.y)<12)quickBuy(pressed.id);
+  pressed=null
+ };
  goal.onclick=e=>{
+  if(e.detail&&handledTouch)return;
+  quickBuy(e.detail&&pressed?pressed.id:Number(goal.dataset.id));
+  pressed=null
+ };
+ function quickBuy(id){
   // 自动练琴可能在松手前换了推荐，不能买到另一项。
-  const id=Number(goal.dataset.id),changed=e.detail&&pressed!==undefined&&pressed!==goal.dataset.id;
-  pressed=undefined;
-  if(dialog||changed||id!==focusGoal())return;
+  if(dialog||id!==focusGoal())return;
   const result=buyTalent(id);
   if(!result)return;
   const {auto,before,after}=result.change;
   toast(nodes[id].name+(result.doubled?' 额外翻倍':'')+' · '+amount(before)+' → '+amount(after)+(auto?'/秒':'/拍'));
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
    $('perNote').animate?.([{scale:1},{scale:1.13,color:'#158059'},{scale:1}],{duration:440})
- };
+ }
  $('teacher').onclick=familyMenu;updateRail()
 }
 function buyTalent(id){
@@ -1694,7 +1996,7 @@ function lifeMenu(){
  modal('life','九命琴房','<div class="summary" id="who"></div><div class="line journey"><b>本世已学 '+state.run+' 首</b><b>灵感 '+state.points+'</b></div><div class="hearts">'+state.set.map(id=>songs[id]).map((s,i)=>'<span class="'+(state.run>i?'done':'')+'" title="'+s.name+'">★</span>').join('')+'</div><p>本世学会 3 / 4 / 5 首曲子后转生，<br>分别得到 3 / 5 / 8 点灵感。</p><div class="summary nextcat" id="successor"></div><div class="actions"><button class="btn second" id="tree">永久天赋</button><button class="btn" id="rebirth" '+(ready?'':'disabled')+'>'+(ready?'转生 +'+inspiration()+' 灵感':'还差 '+(3-state.run)+' 首')+'</button></div><button class="textbtn" id="family">查看历代猫咪 ›</button>');
  summary('who',state.life);summary('successor',state.life+1);
  const upcoming=document.createElement('p');upcoming.className='green';
- upcoming.textContent='下一册 · '+bookNames[bookOf(state.life+1)]+'　《'+songs[newSet(state.life+1)[0]].name+'》等 5 首';
+ upcoming.textContent='下一册 · '+bookNames[bookOf(state.life+1)]+'　'+keyCount()+' 键 → '+keysInLife(state.life+1)+' 键';
  if(state.life<themes.length)upcoming.append(document.createElement('br'),'转生解锁 '+pageSize+' 项新天赋');
  $('successor').after(upcoming);$('tree').onclick=()=>tree();$('rebirth').onclick=confirmLife;$('family').onclick=familyMenu
 }
@@ -1734,8 +2036,8 @@ function rebirth(){
  if(dialog!=='rebirth'||state.run<3)return;
  const reward=inspiration();
  state={...defaults(),life:state.life+1,set:newSet(state.life+1),library:state.library.slice(),won:state.won,best:state.best.slice(),points:state.points+reward,talents:state.talents.slice(),mute:state.mute};
- streak=0;last=lastLeft=lastRight=-1e4;hide();storeGame();score();instructions();wallet();$('fx').replaceChildren();$('toast').textContent='';
- const newPage=state.life<=themes.length?'新开 54 项天赋，试弹 180 拍后可开始学习。':'九册天赋都已解锁。';
+ consecutive=streak=0;last=lastLeft=lastRight=-1e4;hide();storeGame();score();instructions();wallet();$('fx').replaceChildren();$('toast').textContent='';
+ const newPage=state.life<=themes.length?keyCount()+' 键钢琴 · 新增 54 项天赋，试弹 180 拍后可学。':'九册天赋都已解锁。';
  modal('welcome','欢迎，'+catName()+'！','<div class="summary" id="who"></div><p>新曲集《'+bookNames[breed()]+'》 · 获得 '+reward+' 点灵感</p><p class="green">'+newPage+'</p><div class="actions"><button class="btn second" id="back">先练琴</button><button class="btn" id="tree">分配灵感</button></div>');
  summary('who',state.life);$('back').onclick=hide;$('tree').onclick=()=>tree();
  if(ctx)for(const [i,k] of [60,64,67,72].entries())tone(k,ctx.currentTime+i*.13,.5,.6)
@@ -1747,8 +2049,9 @@ function hint(type,msg){
 function instructions(){
  if(!music&&!activated&&speed()&&state.auto){hint('hand','自动练琴中 · 点击开启琴声');return}
  if(music){info.replaceChildren(catName()+'正在演奏');const skip=document.createElement('button');skip.id='skip';skip.textContent='结束演奏';skip.onclick=finishMusic;info.append(skip);return}
- if(!state.attempts&&!speed()&&chance()==='7.69%'){hint('hand','点击试弹 · 初始单音 1/13');return}
- if(!speed()){hint('paw','单音 '+chance()+' · '+(state.money>=5?'天赋树开启自动练琴':'点击琴键试弹'));return}
+ if(drawerOpen()){hint('paw',songLevels[state.id]+' · 单音 '+chance());return}
+ if(!state.attempts&&!speed()&&!practice().ear.length){hint('hand','点击试弹 · 初始单音 1/'+keyCount());return}
+ if(!speed()){hint('paw','单音 '+chance()+' · '+(state.money>=5?'点下方开启自动练琴':'点击琴键试弹'));return}
  hint('paw',(state.auto?Math.round(speed()*60)+' 拍/分':'自动已暂停')+' · 单音 '+chance()+' · 第 '+(state.misses+1)+' 遍')
 }
 function wallet(){
@@ -1758,11 +2061,12 @@ function wallet(){
  if(dialog==='study')refreshMap()
 }
 function attempt(auto){
- if((dialog&&dialog!=='study')||music||state.pos>=len())return;
+ if((dialog&&!drawerOpen())||music||state.pos>=len())return;
  const song=currentSong(),bar=song.bars[song.notes[state.pos].bar];
  const target=pitch[song.notes[bar.start+streak].n];
  const n=drawKey(register(song,bar).min,target,weight(song,bar,streak));
  const hit=n===target;
+ const oldBest=state.bestChain;
  const {notes:gain,cheer}=recordBeat(hit,auto,streak,bar.size);
  const counter=dialog==='study'?$('mapFunds'):$('money');
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -1784,10 +2088,14 @@ function attempt(auto){
  }else{
   streak=0;state.misses++;sheetFlash('miss')
  }
+ if(!complete&&consecutive>oldBest&&consecutive>=2){
+  toast('新纪录 · 连对 '+consecutive+' 音');
+  storeGame()
+ }
  score();
  if(cheer)celebrate(cheer);
  if(hit||was&&!hit||performance.now()-feedback>(auto?340:110)){
-  floatText((complete?'整句 ':hit&&streak>=2?streak+' 连 ':'')+'+'+amount(gain),hit,true);feedback=performance.now()
+  floatText((complete?'整句 ':hit&&consecutive>=2?consecutive+' 连 ':'')+'+'+amount(gain),hit,true);feedback=performance.now()
  }
  instructions();
  if(state.pos>=len()){
@@ -1813,19 +2121,43 @@ function finishMusic(){
  if(reward||state.pos===len())win();else album(shelf)
 }
 function next(){
- hide();state.plays=0;state.id=(state.id+1)%5;state.misses=state.pos=streak=0;
+ hide();state.plays=0;state.id=(state.id+1)%5;state.misses=state.pos=consecutive=streak=0;
  if(state.run===5&&state.id===0)toast('返场练习 · 已保留全部曲谱和升级');
  score();instructions();wallet();storeGame()
 }
 function behind(lock){for(let node of [document.querySelector('header'),$('sheet'),play,info,stats,rail,$('teacher')])node.inert=lock}
-function hide(){mapView=null;startedAt=performance.now();behind(false);dialog='';$('overlay').hidden=true;previous=performance.now();$('pop').replaceChildren()}
-function modal(type,title,markup,closable=true){
- queued=false;$('toast').textContent='';$('pop').classList.toggle('mapPop',type==='study');
- mapView=null;behind(true);dialog=type;$('pop').scrollTop=0;$('overlay').hidden=false;$('pop').innerHTML=(closable?'<button id="close" aria-label="关闭">×</button>':'')+'<h2 id="heading"></h2>'+markup;
- $('heading').append(icon(type==='album'?'book':type==='win'?'star':'paw'),title);
- if(closable)$('close').onclick=closeModal
+const drawerType=type=>type==='study'||type==='tree';
+const drawerOpen=()=>drawerType(dialog);
+let slide;
+function hide(){
+ const tray=drawerOpen();
+ slide?.cancel();mapView=null;if(!tray)startedAt=performance.now();
+ behind(false);dialog='';$('overlay').hidden=true;previous=performance.now();$('pop').replaceChildren();
+ if(tray){
+  instructions();$('pop').style.transform='';tallDrawer=false;layout();$('studyEntry').setAttribute('aria-expanded','false');
+  $('studyEntry').focus({preventScroll:true})
+ }
 }
-function closeModal(){if(dialog==='win')return;if(dialog==='reset')return settings();hide();if(state.pos===len())win()}
+function modal(type,title,markup,closable=true){
+ const wasTray=drawerOpen(),tray=drawerType(type),pop=$('pop');
+ slide?.cancel();pop.style.transform='';
+ if(!tray)queued=false;
+ $('toast').textContent='';pop.classList.toggle('mapPop',type==='study');
+ mapView=null;behind(!tray);dialog=type;pop.scrollTop=0;$('overlay').hidden=false;
+ pop.setAttribute('aria-modal',String(!tray));
+ $('studyEntry').setAttribute('aria-expanded',String(tray));
+ if(wasTray!==tray){tallDrawer=false;layout();instructions()}
+ pop.innerHTML=(tray?'<button id="grip" aria-label="拖动调节高度，向下滑动收起天赋"></button>':'')+(closable?'<button id="close" aria-label="关闭">×</button>':'')+'<h2 id="heading"></h2>'+markup;
+ $('heading').append(icon(type==='album'?'book':type==='win'?'star':'paw'),title);
+ if(closable)$('close').onclick=closeModal;
+ if(tray)bindDrawer(!wasTray)
+}
+function closeModal(){
+ if(dialog==='win')return;
+ if(dialog==='reset')return settings();
+ if(drawerOpen())return closeDrawer();
+ hide();if(state.pos===len())win()
+}
 function win(){
  const end=state.id===4;
  modal('win',end?catName()+'的毕业音乐会':'学会新曲子啦！','<p>《'+currentSong().name+'》 · '+currentSong().bars.length+' 句全部收录</p><p>'+(end?'五首都学会了，可以在曲谱里点歌啦。':'下一首《'+songs[state.set[state.id+1]].name+'》')+'</p><div class="actions"><button class="btn second" id="again">再听一次</button><button class="btn" id="next">'+(end?'返场练习':'下一首')+'</button></div>',false);
@@ -1855,6 +2187,7 @@ function album(page=bookOf(state.life)){
   const title=document.createElement('div');title.textContent=s.name;
   const sub=document.createElement('small');
   sub.textContent=here&&i===state.id?'当前 · 已收录 '+phraseCount()+'/'+s.bars.length+' 句':state.best[id]?'最佳 '+state.best[id]+' 次':s.bars.length+' 句 · '+s.notes.length+' 音';
+  sub.textContent=songLevels[i]+' · '+sub.textContent;
   title.append(sub);row.append(title);
   if(known){
    const btn=document.createElement('button');btn.className='btn';btn.textContent='演奏';btn.onclick=()=>beginMusic(id,false);row.append(btn)
@@ -1866,11 +2199,11 @@ function album(page=bookOf(state.life)){
 }
 
 function settings(){
- modal('settings',catName()+'的琴房','<div style="text-align:left"><p>点击或按空格试弹，每秒最多两音。手弹起步 4 乐点。花 5 乐点学会自主练琴，小猫就会自己弹。</p><p class="green">基础册前 20 级每级收益 ×1.2，之后每级 ×1.12。本世总等级到 5、10、15、20 时额外翻倍！</p><p>在主界面直接升级推荐天赋。天赋树左上角可切换曲集，每世新增 54 项，最多 486 项。进阶天赋每项收益 ×1.05，另有专长。</p><p>每 20 拍结算一次喝彩，手弹满 3 拍翻倍。初始 13 个键机会均等，只有乐理、听觉、记忆天赋能提高命中率。连续弹对整句才收录，弹错从句首重来。连对和收录另有奖励。</p><p>'+(offlineMinutes()?'离线最多结算 '+offlineMinutes()+' 分钟自动收益，不推进乐谱和喝彩。':'本世试弹 900 拍后，可在自动分支学习「离线练琴」。')+'</p></div><div class="actions"><button class="btn second" id="reset">清空进度</button><button class="btn" id="auto">'+(state.auto?'暂停自动':'恢复自动')+'</button></div>');
+ modal('settings',catName()+'的琴房','<div style="text-align:left"><p>点击或按空格试弹，每秒最多两音。手弹起步 4 乐点。花 5 乐点学会自主练琴，小猫就会自己弹。</p><p class="green">基础册前 20 级每级收益 ×1.2，之后每级 ×1.12。本世总等级到 5、10、15、20 时额外翻倍！</p><p>点推荐栏直接升级。上滑打开天赋树，拉下顶部短条收起。左上角切换曲集，进阶天赋每项收益 ×1.05。</p><p>每 20 拍喝彩一次，基础奖励约 2 拍，单倍最多为未学满天赋最低标价的 10%。手弹满 3 拍翻倍。</p><p>每世扩展键盘，最多 27 键。本世初始单音命中 1/'+keyCount()+'，每册从入门到压轴逐曲增加难度。只有乐理、听觉、记忆天赋能提高命中率。连续弹对整句才收录，弹错从句首重来。连对纪录可跨句，记忆天赋只在本句内增强后续音。</p><p>'+(offlineMinutes()?'离线最多结算 '+offlineMinutes()+' 分钟自动收益，不推进乐谱和喝彩。':'本世试弹 900 拍后，可在自动分支学习「离线练琴」。')+'</p></div><div class="actions"><button class="btn second" id="reset">清空进度</button><button class="btn" id="auto">'+(state.auto?'暂停自动':'恢复自动')+'</button></div>');
  $('auto').onclick=()=>{state.auto=!state.auto;storeGame();instructions();wallet();hide();if(!speed())toast('点亮自主练琴后生效')};
  $('reset').onclick=()=>{
   modal('reset','清空进度？','<p>所有猫生、灵感、天赋、乐点和曲谱都会清空。<br>此操作无法撤销。</p><div class="actions"><button class="btn second" id="cancel">取消</button><button class="btn" id="confirm">重新开始</button></div>');
-  $('cancel').onclick=settings;$('confirm').onclick=()=>{resetSave();state={...defaults(),mute:state.mute};streak=0;hide();storeGame();score();instructions();wallet();$('fx').replaceChildren();toast('从第一颗小星星开始！')}
+  $('cancel').onclick=settings;$('confirm').onclick=()=>{resetSave();state={...defaults(),mute:state.mute};consecutive=streak=0;hide();storeGame();score();instructions();wallet();$('fx').replaceChildren();toast('从第一颗小星星开始！')}
  }
 }
 function soundIcon(){
@@ -1884,11 +2217,11 @@ function beatDelay(){
  return queued||!sp?beatFloor:Math.max(beatFloor,1000/sp)
 }
 function tapBeat(){
- if(dialog||music||document.hidden||state.pos>=len())return;
+ if((dialog&&!drawerOpen())||music||document.hidden||state.pos>=len())return;
  queued=true;tickBeat(performance.now())
 }
 function tickBeat(t){
- if((dialog&&dialog!=='study')||music||document.hidden||state.pos>=len()){queued=false;return}
+ if((dialog&&!drawerOpen())||music||document.hidden||state.pos>=len()){queued=false;return}
  const idle=state.auto&&speed()>0;
  if(!queued&&!idle)return;
  const delay=beatDelay();
@@ -1912,7 +2245,7 @@ document.addEventListener('keydown',e=>{
  if(e.repeat&&(e.code==='Space'||e.code==='Enter')){e.preventDefault();return}
  if($('offlineReceipt').open)return;
  if(e.key==='Escape'){if(dialog)closeModal();else if(music)finishMusic();return}
- if(e.code==='Space'&&!dialog&&!music){e.preventDefault();spaceHeld=true;document.activeElement?.blur();enable();tapBeat()}
+ if(e.code==='Space'&&(!dialog||drawerOpen()&&!e.target.closest('#pop'))&&!music){e.preventDefault();spaceHeld=true;document.activeElement?.blur();enable();tapBeat()}
  else if(e.key==='Enter')enable()
 });
 play.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();tapBeat()});
@@ -1938,7 +2271,7 @@ function welcome(){
  const receipt=catchUp();
  if(receipt){wallet();showReceipt(receipt)}
  if(!canSave)toast('存档不可用或版本更新，本次不会保存');
- if(migrated){migrated=false;storeGame();toast('已继承进度 · 可直接点推荐天赋升级')}
+ if(migrated){migrated=false;storeGame();toast(keptOpening?'已保留四连 · 第一小句已收录':'已继承进度 · 试试记忆分支')}
 }
 window.addEventListener('resize',layout);
 window.addEventListener('pagehide',()=>{if(!document.hidden)storeGame()});
@@ -1947,6 +2280,7 @@ document.addEventListener('visibilitychange',()=>{
  else{startedAt=previous=performance.now();if(music)music.lastClock=clock();if(!music)welcome();if(ctx&&activated)wake()}
 });
 buildRail();layout();soundIcon();welcome();wallet();instructions();score();
+paintKeys(performance.now());paintCat(performance.now());
 if(state.pos===len())win();
 else if(speed()&&state.auto){hint('hand','自动练琴中 · 点击开启琴声');}
 requestAnimationFrame(frame);
