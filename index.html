@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>猫咪钢琴家 · 小橘的琴房</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--u:3px;--ink:#542b23;--rim:#6a3725;--cream:#fff3cd;--gold:#ffbf44;--mint:#398875}
+body{margin:0;background:#965233;color:var(--ink);font:700 calc(5 * var(--u))/1.25 "Microsoft YaHei", "PingFang SC",system-ui,sans-serif;user-select:none}
+button{font:inherit;color:inherit;padding:0;background:none;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #65effc;outline-offset:3px}
+button:disabled{cursor:default}
+#room{position:relative;width:100%;overflow:hidden;isolation:isolate}
+canvas{display:block;image-rendering:pixelated;pointer-events:none}
+#bg,#dust{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.center{position:absolute;left:50%;translate:-50% 0}
+header{position:absolute;left:calc(8 * var(--u));right:calc(8 * var(--u));top:calc(6 * var(--u));display:flex;align-items:center;gap:calc(3 * var(--u));z-index:4}
+.logo{display:flex;align-items:center;font-size:calc(8 * var(--u));font-weight:1000;gap:.33em;letter-spacing:.04em;color:#fff4c7;-webkit-text-stroke:.24em #522722;paint-order:stroke fill;text-shadow:0 .17em 0 #522722;margin-right:auto;white-space:nowrap}
+.ico{height:1.25em;width:1.25em;flex:none}
+.logo .ico{width:1.72em;height:1.72em}
+.wood,.sheet,.tile,.btn,.pop{
+ border:calc(1 * var(--u)) solid var(--ink);border-radius:calc(3 * var(--u));
+ box-shadow:inset 0 var(--u) #ffffff93,inset 0 calc(-1.4 * var(--u)) #c78343a8,0 calc(1.2 * var(--u)) #612f21,0 calc(2.1 * var(--u)) #50201340;
+ background:#ffedb9}
+.wood{min-width:calc(15 * var(--u));height:calc(14 * var(--u));display:flex;align-items:center;justify-content:center;gap:.36em;font-size:calc(5.1 * var(--u));padding:0 .6em;font-weight:900}
+.wood .ico{height:1.65em;width:1.65em}
+.square{padding:0}
+#money{font:900 calc(6.3 * var(--u))/1 Consolas,monospace;background:#663622;color:#fff0bd;border:var(--u) solid #48221b;border-radius:calc(6 * var(--u));box-shadow:inset 0 var(--u) #4b241d,0 var(--u) #ffcd83;min-width:calc(30 * var(--u));justify-content:start;gap:.35em;padding:0 .65em 0 .22em;height:calc(12 * var(--u))}
+#money .ico{width:1.45em;height:1.45em}
+.sheet{width:calc(153 * var(--u));height:calc(53 * var(--u));background:linear-gradient(#fff5d6,#ffedbe);padding:calc(4 * var(--u)) calc(7 * var(--u));z-index:3;box-shadow:inset 0 0 0 var(--u) #fffadf,inset 0 calc(-2.5 * var(--u)) #f1c071,0 calc(1.4 * var(--u)) #ad6636,0 calc(2.3 * var(--u)) #602e21,0 calc(4 * var(--u)) #63302230}
+.sheet:before,.sheet:after{content:'';position:absolute;top:calc(-2 * var(--u));left:calc(-3 * var(--u));width:calc(17 * var(--u));height:calc(5 * var(--u));transform:rotate(-32deg);background:repeating-linear-gradient(90deg,#f38d64 0 8%,#ffb085 8% 17%);border:calc(.48 * var(--u)) solid #aa5537;box-shadow:0 2px #763e2b40}
+.sheet:after{left:auto;right:calc(-3 * var(--u));transform:rotate(32deg)}
+.line{display:flex;align-items:center;justify-content:space-between}
+#title{font-size:calc(7.2 * var(--u));display:flex;align-items:center;gap:.35em;letter-spacing:.04em}
+#title .ico{height:1.3em;width:1.3em}
+#num{font:bold calc(5.5 * var(--u)) Consolas,monospace;color:#935c3c}
+#num b{color:#247c6a;font-size:1.2em}
+.track{height:calc(3.3 * var(--u));box-shadow:inset 0 calc(.6 * var(--u)) #b37a4e;background:#e3bc86;border-radius:var(--u);overflow:hidden;margin-top:calc(2 * var(--u))}
+#progress{height:100%;background:#58b692;box-shadow:inset 0 var(--u) #86dcb0;transition:width .14s}
+#notes{display:flex;justify-content:center;gap:calc(2.1 * var(--u));margin-top:calc(6 * var(--u))}
+.note{position:relative;flex:1;text-align:center;max-width:calc(18 * var(--u));font:900 calc(9 * var(--u))/1.76 Consolas,monospace;background:#f4d9a2;border-radius:calc(1.8 * var(--u));box-shadow:0 var(--u) #d1a06b;border:calc(.63 * var(--u)) solid #d5a269;color:#98633d}
+.note.ok{background:#6dc4a1;color:#154c43;border-color:#397e67;box-shadow:0 var(--u) #397e67}
+.note.next{background:#ffce54;color:#653421;border-color:#a25922;box-shadow:inset 0 var(--u) #fff18a,0 var(--u) #a25922}
+.next:after{position:absolute;content:'';left:50%;top:calc(-4.7 * var(--u));translate:-50% 0;border:calc(2.2 * var(--u)) solid transparent;border-top:calc(3 * var(--u)) solid #d25a30;animation:nudge .75s infinite alternate}
+.dot:before{content:'•';position:absolute;top:-.28em;left:0;right:0;font-size:.55em}
+.low:before{top:auto;bottom:-.32em}
+@keyframes nudge{to{translate:-50% calc(-1 * var(--u))}}
+#play{display:block;position:absolute;left:50%;translate:-50% 0;touch-action:none}
+#cat,#piano{position:absolute;left:50%;translate:-50% 0;bottom:0;width:100%}
+#fx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.float{position:absolute;display:flex;gap:.15em;align-items:center;white-space:nowrap;font-size:calc(7 * var(--u));color:#fff6c4;-webkit-text-stroke:.22em #723b27;paint-order:stroke fill;font-weight:1000;animation:fly .70s ease-out forwards}
+.float.hit{color:#b4ffdf;-webkit-text-stroke-color:#225848}
+@keyframes fly{0%{opacity:0;scale:.8}12%{opacity:1;scale:1.13}40%{scale:1}70%{opacity:1}100%{opacity:0;transform:translateY(calc(-18 * var(--u)))}}
+#info{font-size:calc(5.2 * var(--u));display:flex;align-items:center;justify-content:center;gap:.6em;color:#fff2bf;white-space:nowrap;text-shadow:0 .12em #623020;height:calc(13 * var(--u))}
+#info .ico{width:1.54em;height:1.54em}
+#info:empty{display:none}
+#shop{display:grid;grid-template-columns:repeat(4,1fr);width:calc(304 * var(--u));gap:calc(4 * var(--u))}
+.tile{height:calc(39 * var(--u));padding:calc(2.3 * var(--u)) calc(3 * var(--u));position:relative;display:grid;grid-template-columns:calc(17 * var(--u)) 1fr;grid-template-rows:1fr 1fr calc(11 * var(--u));gap:0 calc(2.5 * var(--u));align-items:center;text-align:left;background:linear-gradient(#fff3cf,#ffe1a4);font-size:calc(5.4 * var(--u));white-space:nowrap}
+.tile>.ico{grid-row:span 2;width:100%;height:auto}
+.tile .lv{font:bold .82em Consolas,monospace;color:#a76437}
+.tile small{font-size:.795em;font-weight:700;color:#875439}
+.price{grid-column:span 2;display:flex;align-items:center;justify-content:center;gap:.35em;font:bold 1.07em Consolas,monospace;background:#ffbf43;height:100%;box-shadow:inset 0 var(--u) #ffe879,inset 0 calc(-1 * var(--u)) #e99630,0 calc(.5 * var(--u)) #ad622c;border:calc(.65 * var(--u)) solid #a15b2c;border-radius:calc(1.8 * var(--u))}
+.tile:disabled .price{border-color:#bc864a;background:#ebc48a;color:#805138;box-shadow:inset 0 var(--u) #f9db9e}
+.tile.max .price{background:#97d8b6;border-color:#429377;color:#295441;box-shadow:none}
+@media(hover:hover){.tile:enabled:hover,.wood:hover,.btn:hover{filter:brightness(1.07);transform:translateY(-2px)}}
+.tile:enabled:active,.wood:active,.btn:active{transform:translateY(var(--u))}
+#overlay{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:#431c1a8c;backdrop-filter:blur(3px)}
+#overlay[hidden]{display:none}
+.pop{max-height:96%;overflow-y:auto;background:#fff0c7;width:calc(134 * var(--u));padding:calc(7 * var(--u));text-align:center;position:relative;font-size:calc(5.5 * var(--u));box-shadow:inset 0 0 0 var(--u) #fffbe4,inset 0 0 0 calc(2 * var(--u)) #e6a965,0 calc(2 * var(--u)) #702f23}
+h2{display:flex;align-items:center;justify-content:center;gap:.3em;font-size:1.42em;margin:.2em 0 .7em}
+p{font-size:.93em;line-height:1.7;margin:.65em 0;color:#895232}
+#close{position:absolute;right:.65em;top:.4em;font-size:1.4em;width:1.45em;height:1.45em}
+.btn{padding:.55em .85em;display:flex;align-items:center;justify-content:center;gap:.35em;background:#ffc353}
+.actions{display:flex;justify-content:center;gap:.8em;margin-top:1.1em}
+.second{background:#ffe2a5}
+.song{display:flex;align-items:center;text-align:left;border-top:2px dashed #dbb17b;padding:.7em 0;gap:.6em}
+.song .btn{margin-left:auto;font-size:.9em;padding:.48em .86em}
+.song small{color:#946042;font-size:.8em;margin-left:auto}
+.song .ico{width:1.6em;height:1.6em}
+#toast{position:absolute;top:var(--toastY);left:var(--toastX);translate:-50% -50%;font-size:calc(4.8 * var(--u));background:#50271eeb;color:#fff5d2;padding:.6em 1em;border-radius:.55em;z-index:15;white-space:nowrap;pointer-events:none}
+#toast:empty{display:none}
+#skip{padding:.2em .75em;color:#ffe597;border:2px solid #ffda8d;border-radius:.45em}
+.compact header{left:calc(4 * var(--u));right:calc(4 * var(--u));gap:calc(2 * var(--u))}
+.compact .logo{font-size:calc(6.7 * var(--u))}
+.compact .logo .ico{width:1.55em;height:1.55em}
+.compact #book span{display:none}
+.compact #book{padding:0}
+.compact .sheet{width:calc(132 * var(--u));padding-left:calc(5 * var(--u));padding-right:calc(5 * var(--u))}
+.compact #shop{grid-template-columns:1fr 1fr;width:calc(142 * var(--u));gap:calc(3 * var(--u))}
+.compact .tile{padding:calc(2.5 * var(--u));grid-template-columns:calc(15 * var(--u)) 1fr;column-gap:calc(2 * var(--u))}
+.compact #money{font-size:calc(5.5 * var(--u));min-width:calc(23 * var(--u))}
+</style></head>
+<body>
+<main id="room">
+<canvas id="bg"></canvas><canvas id="dust"></canvas>
+<header><div class="logo"><span id="logo"></span>猫咪钢琴家</div>
+<div class="wood" id="money" title="琴币"><span id="token"></span><span id="coins">0</span></div>
+<button class="wood" id="book" aria-label="曲谱收藏" title="曲谱收藏"></button>
+<button class="wood square" id="sound" aria-label="声音"></button>
+<button class="wood square" id="settings" aria-label="设置和玩法" title="设置和玩法"></button>
+</header>
+<div class="sheet center" id="sheet"><div class="line"><div id="title"></div><div id="num"></div></div><div class="track"><div id="progress"></div></div><div id="notes"></div></div>
+<button id="play" aria-label="小橘随机弹琴，点击或按空格"><canvas id="piano" width="188" height="46"></canvas><canvas id="cat" width="150" height="94"></canvas></button>
+<div id="fx"></div><div id="info" class="center"></div><section id="shop" class="center" aria-label="练琴升级"></section>
+<div id="overlay" hidden><section role="dialog" aria-modal="true" aria-labelledby="heading" class="pop" id="pop"></section></div>
+<div id="toast" role="status"></div>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), px=n=>n+'px';
+const room=$('room'), bg=$('bg'), dust=$('dust'), cat=$('cat'), piano=$('piano'), play=$('play'), info=$('info'), shop=$('shop');
+let u,W,H,K,B,side,small,topY,deskY,catBottom,keysHeight;
+let g,seed=7431;
+const R=()=> (seed=seed*16807%2147483647)/2147483647;
+const pick=a=>a[Math.floor(R()*a.length)];
+function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function oval(x,y,a,b,c){for(let i=-b;i<=b;i++){let m=Math.round(a*Math.sqrt(1-i*i/(b+.25)**2));rect(x-m,y+i,m*2+1,1,c)}}
+function line(x,y,X,Y,c,r=1){let n=Math.max(1,Math.abs(X-x),Math.abs(Y-y));for(let i=0;i<=n;i++)rect(x+(X-x)*i/n,y+(Y-y)*i/n,r,r,c)}
+function box(x,y,w,h,c,s=2){rect(x+s,y,w-s*2,h,c);rect(x,y+s,w,h-2*s,c);if(s>1)rect(x+1,y+1,w-2,h-2,c)}
+function star(x,y,c='#fffbc6',n=3){rect(x,y-n,1,2*n+1,c);rect(x-n,y,n*2+1,1,c);if(n>=3)rect(x-1,y-1,3,3,c)}
+const ink='#502920',deep='#693628';
+function icon(type){
+ const el=document.createElement('canvas');el.width=el.height=20;el.className='ico';const old=g;g=el.getContext('2d');
+ const coin=(x,y,r)=>{oval(x,y,r,r,ink);oval(x,y,r-1,r-1,'#e67e24');oval(x,y-1,r-1,r-2,'#ffce3b');oval(x,y,r-3,r-3,'#e89228');oval(x,y,r-4,r-4,'#ffdb50');rect(x-1,y-3,2,6,'#e98d27');line(x-4,y-4,x-2,y-6,'#fff493',2);rect(x+4,y+3,2,2,'#ffeb7a')};
+ if(type=='coin')coin(10,10,9);
+ if(type=='paw'||type=='logo'){
+ let c=type=='logo'?'#ffcb56':'#ffc06c';
+ for(let [x,y] of [[3,8],[7,4],[13,4],[17,8]]){oval(x,y,2,3,ink);oval(x,y,1,2,c);rect(x,y-1,1,1,'#fff1b5')}
+ oval(10,13,6,5,ink);oval(6,15,3,3,ink);oval(14,15,3,3,ink);oval(10,13,5,4,c);oval(6,15,2,2,c);oval(14,15,2,2,c);oval(10,14,3,2,'#f28768')}
+ if(type=='book'){
+ box(1,2,18,16,ink);rect(2,3,16,13,'#bd5231');rect(4,2,12,13,ink);rect(5,3,10,11,'#fffae3');rect(6,4,7,1,'#ffdaa6');rect(10,6,1,5,deep);rect(11,6,2,2,deep);oval(8,11,2,1,deep);rect(4,15,12,1,'#ffb25b');rect(12,14,2,5,'#dd5631')}
+ if(type=='ear'){
+ for(let i=0;i<6;i++)rect(4+i,7-i,1,6+i*2,ink);box(1,6,5,8,ink,1);rect(2,7,3,6,'#d7763d');rect(10,2,1,16,ink);for(let i=0;i<4;i++)rect(5+i,8-i,1,4+i*2,'#ffb442');
+ line(13,7,14,8,ink);rect(14,8,1,4,ink);rect(13,12,1,1,ink);line(15,4,18,7,ink);rect(18,7,1,6,ink);line(18,12,15,15,ink)}
+ if(type=='mute'){rect(3,7,5,6,deep);for(let i=0;i<5;i++)rect(i+5,7-i,1,6+i*2,deep);line(12,7,17,12,'#b34428',2);line(17,7,12,12,'#b34428',2)}
+ if(type=='gear'){for(let i=0;i<8;i++){let a=i*Math.PI/4;rect(8+7*Math.cos(a),8+7*Math.sin(a),4,4,deep)}oval(10,10,7,7,deep);oval(10,10,5,5,'#cb8050');oval(10,10,4,4,deep);oval(10,10,2,2,'#ffe7ad')}
+ if(type=='star'){for(let j=0;j<2;j++){let c=j?'#ffbf32':ink;for(let i=0;i<7;i++)rect(10-i/2+j,1+i+j,1+i-2*j,2,c);for(let i=0;i<7;i++)rect(1+i+j*2,7+i+j,19-2*i-j*4,1,c);for(let i=0;i<5;i++){rect(5-i*.3+j,13+i-j,6-i-j,1,c);rect(10+i,13+i-j,6-i-j,1,c)}}rect(8,7,3,2,'#fff390')}
+ if(type=='gold'){coin(8,11,7);coin(13,13,6);star(14,4,'#e57928');star(14,4,'#ffcf38',2)}
+ if(type=='fish'){for(let i=0;i<6;i++)rect(14+i,8-i,1,4+2*i,ink);oval(8,10,8,6,ink);oval(8,10,7,5,'#5fb6bd');rect(3,11,10,3,'#aae2cb');oval(5,9,1,1,ink);line(9,6,11,9,'#34878e');line(11,10,9,13,'#34878e');rect(17,7,1,6,'#65bdb8')}
+ if(type=='hand'){box(5,8,12,9,ink);rect(7,2,4,12,ink);rect(8,3,2,10,'#fff5cf');rect(6,10,10,6,'#fff5cf');line(2,10,7,15,ink,3);line(3,11,7,15,'#fff5cf',2);rect(8,17,7,2,ink);rect(9,17,5,1,'#e7aa63');star(3,4,'#ffda74',2)}
+ g=old;return el
+}
+
+
+function drawRoom(){
+ seed=7213;bg.width=dust.width=W;bg.height=dust.height=H;
+ g=bg.getContext('2d');
+ const half=Math.floor(W/2), frame=Math.min(126,half+8), sill=deskY-19;
+ g.translate(half,0);
+ rect(-half,0,W,H,'#df9660');
+ for(let x=-half;x<half;x+=11){rect(x,0,2,H,'#edab6e');for(let y=(x+half)%2*9;y<deskY;y+=19){star(x+6,y,'#f9bc7b',2);rect(x+6,y,1,1,'#d78751')}}
+ function plank(x,y,w,h){rect(x,y,w,h,'#7e3e2c');rect(x+1,y+1,w-2,h-3,'#b36037');rect(x+1,y+1,w-2,2,'#fbad5c');rect(x+1,y+3,w-2,2,'#db7842');for(let a=0;a<w/6;a++)rect(x+1+R()*(w-10),y+3+R()*(h-6),R()*8,1,'#99492b')}
+ function flower(x,y,c){for(let [i,j] of [[-2,0],[2,0],[0,-2],[0,2]])oval(x+i,y+j,1,1,c);rect(x-1,y-1,3,3,'#f6a93c')}
+ function plant(x,y,h,blossom=false){
+  oval(x,y,15,2,'#74372770');
+  for(let i=0;i<14;i++){
+   let dx=Math.round((R()-.5)*34),dy=Math.round((.4+R()*.6)*h);
+   line(x,y-8,x+dx,y-8-dy,'#536334',1);
+   let c=pick(['#82982d','#6e903a','#4f793b','#95a634']);
+   for(let j=0;j<10;j++)oval(Math.round(x+dx*(.55+j*.05)),Math.round(y-8-dy*(.56+j*.05)),j>7?1:3,2,c);
+   line(x+dx*.7,y-8-dy*.7,x+dx,y-8-dy,'#b4c956',1);
+   if(blossom&&i%2===0)flower(x+dx,y-9-dy,i%4?'#fff4cc':'#ff9c76')
+  }
+  box(x-10,y-13,21,14,deep);box(x-9,y-12,19,12,'#d77142');rect(x-8,y-10,11,9,'#f1a65a');rect(x-5,y-9,2,7,'#ffcd75');
+  box(x-12,y-16,25,6,deep,1);rect(x-11,y-15,23,4,'#e58948');rect(x-11,y-15,23,1,'#ffcc78');rect(x-10,y-11,20,2,'#b55136')
+ }
+ function books(x,y,n){
+  for(let i=0;i<n;i++){
+   let w=5+~~(R()*6),h=16+~~(R()*14),c=pick(['#8e413a','#f49b43','#477f79','#cf623a','#748b47']);
+   rect(x,y-h,w,h,'#763d2b');rect(x+1,y-h+1,w-2,h-1,c);rect(x+1,y-h+2,1,h-4,'#fff6bb55');rect(x+1,y-5,w-2,1,'#ffd984');rect(x+1,y-h+4,w-2,2,'#ffd984');x+=w
+  }
+ }
+ function vine(x,y,h){
+  for(let i=0;i<h;i+=3){
+   let xx=x+Math.round(2*Math.sin(i/6)),d=i%2?-1:1;rect(xx,y+i,1,4,'#526636');
+   oval(xx+d*3,y+i,3,2,pick(['#568349','#659344','#4f733d']));rect(xx+d*5,y+i+1,2,2,'#6c963a');line(xx,y+i-1,xx+4*d,y+i,'#b0c950');
+  }
+ }
+ // Deep shelves on either side of the window
+ for(let s of [-1,1]){
+  g.save();g.scale(s,1);
+  let x=frame+39;
+  if(half>x-12){
+   rect(x-4,0,half,H,'#8e4732');rect(x-1,0,half,H,'#c66c3e');rect(x+1,0,half,H,'#793e30');rect(x+4,0,half,H,'#623329');
+   for(let k=0;k<4;k++){
+    let y=deskY-8-46*k;
+    rect(x+4,y-36,half,36,'#864432');rect(x+6,y-36,half,35,'#955137');
+    books(x+34,y,Math.ceil(half/6));
+    if((k+s+1)%3===0)plant(x+19,y,16,true);
+    else if(k===1||k===2){oval(x+20,y-17,15,15,'#543234');oval(x+20,y-17,13,13,'#362731');oval(x+20,y-17,11,11,'#593942');oval(x+20,y-17,10,10,'#3b2932');oval(x+20,y-17,5,5,'#e47842');oval(x+20,y-17,1,1,'#ffda83');line(x+11,y-22,x+16,y-27,'#92605c',2)}
+    else books(x+4,y,4);
+    plank(x-4,y,half,8);
+   }
+   vine(x+42,0,62);vine(x+50,0,43)
+  }
+  // framed wall art
+  if(s===1){
+   line(frame+5,51,frame+20,35,deep);line(frame+20,35,frame+34,51,deep);
+   box(frame+4,49,32,38,deep);rect(frame+6,51,28,34,'#e49748');rect(frame+8,53,24,30,'#fff2c5');rect(frame+10,55,20,26,'#9ed3bb');
+   oval(frame+18,69,6,4,'#ed7841');for(let i=0;i<5;i++)rect(frame+23+i,68-i,1,i*2+2,'#e2733d');rect(frame+15,68,1,1,deep);rect(frame+13,61,2,2,'#fffde1');rect(frame+16,58,2,2,'#fffde1');
+  }else{
+   oval(frame+20,65,16,16,'#90422d');oval(frame+20,64,15,15,'#ed9d4c');oval(frame+20,64,13,13,'#ffedb7');
+   for(let i=0;i<12;i++){let a=i*Math.PI/6;rect(frame+20+10*Math.sin(a),64+10*Math.cos(a),1,2,'#935332')}
+   line(frame+20,64,frame+25,58,deep,2);line(frame+20,64,frame+16,61,deep,2);oval(frame+20,64,1,1,'#e0733e')
+  }
+  plank(frame-2,deskY-20,42,7);books(frame+1,deskY-20,4);
+  g.restore()
+ }
+ rect(-frame-6,0,frame*2+12,deskY,'#8d482e');rect(-frame-3,0,frame*2+6,deskY,'#ffc36d');
+ let sky=['#69b9cc','#77c8d4','#87d0dc','#9cdadf','#b8e5dd','#cdebdc','#f4f3cd','#fff2b9'];for(let j=0;j<sky.length;j++)rect(-frame,j*16,frame*2,17,sky[j]);
+ rect(-frame,128,frame*2,deskY,'#fff1bd');
+ for(let i=0;i<17;i++){
+  let x=~~((R()-.5)*frame*2),y=~~(R()*88)+17;for(let j=0;j<6;j++){let a=R()*15+6;oval(x+j*5,y,~~a,~~(a*.47),'#fffee3')}rect(x-23,y+4,42,2,'#fffcd7')
+ }
+ for(let i=0;i<3;i++)for(let x=-frame;x<frame;x+=14){let h=~~(R()*17)+22,y=sill-h-20+i*13;rect(x,y,14,h+20,['#87b7a3','#649b85','#467962'][i]);for(let j=0;j<5;j++)oval(x+~~(R()*14),y+~~(R()*8),10,9,['#add1a3','#8eba76','#669e62'][i])}
+ for(let x=-frame;x<frame;x+=19){
+  let y=sill-~~(R()*18)-18;rect(x,y,19,40,'#ffdf9c');for(let j=0;j<9;j++)rect(x-2+j,y-2-j,23-2*j,2,j>1?'#e87e52':'#ba6944');rect(x+4,y+3,4,7,'#7c8980');rect(x+12,y+3,4,7,'#7c8980')
+ }
+ for(let s of [-1,1]){
+  g.save();g.scale(s,1);
+  for(let i=0;i<95;i++){
+   let x=frame-Math.floor(R()*60),y=Math.floor(sill-58+R()*65+Math.max(0,frame-x-34));
+   oval(x,y,9,7,'#69935c');oval(x,y-4,8,5,pick(['#9bb94e','#94bf62','#bcd963']));rect(x-1,y-9,5,2,'#dbe881')
+  }
+  g.restore()
+ }
+ for(let x of [-frame+Math.round(frame*.46),frame-Math.round(frame*.46)]){rect(x-4,0,8,sill,'#c28347');rect(x-3,0,6,sill,'#ffdc8f');rect(x-2,0,3,sill,'#fff6bf')}
+ let barY=Math.round(sill*.62);
+ rect(-frame,barY,2*frame,8,'#be7e44');rect(-frame,barY,2*frame,6,'#ffdc90');rect(-frame,barY,2*frame,2,'#fff6c7');
+ for(let x=-frame;x<frame;x+=51)for(let y=0;y<sill;y++){let p=x-y*.53+23;rect(p,y,14,1,'#fffdd62c');rect(p+18,y,4,1,'#fffde42e')}
+ plank(-frame-9,sill,2*frame+18,11);
+ for(let s of [-1,1]){
+  g.save();g.scale(s,1);
+  let x=frame+5;
+  for(let y=0;y<sill;y++){
+   let t=y/(sill*.71),w=Math.round(14+Math.pow(Math.abs(1-t),1.45)*43);
+   rect(x-w-3,y,w+7,1,'#8c4132');rect(x-w-1,y,w+4,1,'#d96746');
+   for(let i=0;i<3;i++){
+    let l=x-w+Math.floor(i*w*.34),ww=Math.max(2,~~(w*.22));
+    rect(l,y,ww,1,'#fa9762');rect(l,y,Math.ceil(ww*.43),1,'#ffbe78');rect(l+ww+1,y,Math.ceil(w*.06),1,'#b74736')
+   }
+   rect(x-w,y,2,1,'#ffde96')
+  }
+  let q=Math.floor(sill*.71);box(x-18,q-3,23,8,'#9b4c2c');box(x-17,q-2,21,6,'#f2aa38');rect(x-16,q-1,20,2,'#ffec90');oval(x-14,q+2,3,3,'#ffd360');
+  vine(x-34,0,30);vine(x-21,0,51);vine(x-13,0,36);vine(x+9,0,19);
+  g.restore()
+ }
+ plank(-half,-4,W,9);
+ // Hanging fairy lights
+ for(let s of [-1,1]){
+  g.save();g.scale(s,1);for(let x=0;x<frame;x++){let y=Math.round(3+19*Math.sin(Math.PI*x/frame));rect(x,y,1,1,'#865035');if(x%16===8){rect(x,y,1,4,deep);oval(x,y+5,4,4,'#ffdc6066');oval(x,y+5,2,2,'#ffcf53');rect(x-1,y+4,3,2,'#fffbd0')}}g.restore()
+ }
+ let pos=Math.min(half-12,105);plant(-pos,sill,31,true);plant(pos+4,sill,23);
+ if(half>135){plant(140,deskY,41,true);plant(-145,deskY,53)}
+ if(half>179){vine(179,deskY-92,32);vine(-184,deskY-92,30)}
+ // Piano table
+ rect(-half,deskY,W,H,'#713520');
+ for(let y=deskY;y<H;y+=15){
+  rect(-half,y+1,W,14,y===deskY?'#b96437':'#98502e');rect(-half,y+1,W,1,'#d78949');rect(-half,y+14,W,1,'#85401f');
+  for(let k=0;k<W/4;k++)rect(R()*W-half,y+2+R()*11,R()*16,1,pick(['#71301d33','#ffb24a22']))
+ }
+ // Stacked sheet music and a warm mug
+ if(half>129){
+  for(let j=0;j<3;j++){let x=-147+j*4,y=deskY+7-j*8;box(x,y,39,9,deep);rect(x+1,y+1,37,7,['#51927c','#d1683c','#366f6a'][j]);rect(x+6,y+2,32,5,'#ffe5a5');rect(x+8,y+4,30,1,'#ecc47b')}
+  let x=119,y=deskY-13;oval(x,y+24,18,4,'#713323');oval(x,y+22,18,3,'#ffe2a7');oval(x+12,y+10,6,7,deep);oval(x+12,y+10,5,6,'#ffeca9');oval(x+12,y+10,3,4,'#ae6237');box(x-12,y,24,23,deep,4);box(x-11,y+1,22,20,'#ffe8b4',4);rect(x+7,y+3,3,15,'#e9ae73');oval(x,y+2,11,3,'#fff1c4');oval(x,y+2,9,2,'#7b3824');oval(x-4,y+11,2,2,'#d95a39');oval(x+1,y+11,2,2,'#d95a39');line(x-4,y+13,x-2,y+15,'#d95a39',2);line(x+1,y+13,x-2,y+15,'#d95a39',2);
+ }
+}
+function layout(){
+ let w=innerWidth,h=innerHeight;
+ side=h<570&&w/h>=1.3;small=side||w/h<1.17||w<735;
+ let base=side?178:small?314:256;
+ u=Math.min(w/(side?336:small?149:319),Math.max(side?1.72:small?2.21:2.18,h/base));
+ let height=Math.max(h,Math.ceil(u*base));
+ H=Math.round(height/u);W=Math.ceil(w/u);
+ room.style.setProperty('--u',px(u));room.style.height=px(height);room.classList.toggle('compact',small);
+ const extra=H-base;topY=(side?29:small?32:25)+Math.floor(extra*.3);
+ B=(side?156:small?206:195)+Math.floor(extra*.76);
+ deskY=B-21;
+ K=side?172:small?Math.min(160,W-4):188;
+ keysHeight=K*46/188;
+ catBottom=B-keysHeight+13;
+ $('sheet').style.top=px(topY*u);
+ play.style.width=px(K*u);const clickTop=side?B-121:topY+53;play.style.height=px((B-clickTop)*u);play.style.top=px(clickTop*u);
+ cat.style.width=px(150*u);cat.style.bottom=px((keysHeight-13)*u);
+ info.style.top=px((B+1)*u);room.style.setProperty('--toastY',px((B+7.4)*u));room.style.setProperty('--toastX',px(w/2-(side?76*u:0)));
+ shop.style.top=px((side?topY+61:B+15)*u);
+ for(const el of [shop,$('sheet')])el.style.left=side?px(w/2+91*u):'50%';
+ for(const el of [play,info])el.style.left=side?px(w/2-76*u):'50%';
+ drawRoom()
+}
+
+let last=-2000,key=-1,correct=false,comboAt=-5000,lPaw=50,rPaw=100,lastLeft=-1e4,lastRight=-1e4,blinkAt=1950;
+function keyPress(n,hit){
+ let t=performance.now();key=(n-1+8)%8;if(n===0)key=4;last=t;correct=hit;
+ let x=75+(key-3.5)*(K/188*20);
+ if(key<4){lPaw=Math.max(11,x);lastLeft=t}else{rPaw=Math.min(139,x);lastRight=t}
+}
+function paintCat(t){
+ g=cat.getContext('2d');g.clearRect(0,0,150,94);
+ let age=t-last,joy=age<350&&correct,concert=!!music,bob=Math.round(Math.sin(t*.003)*1.15)+(age<125?2:0);
+ let orange='#ffa43c',light='#ffcb65',shade='#e97523',stripe='#c85721',white='#fff3ce',cream='#ffdaa1',outline='#55291e',pink='#ff8d76';
+ const shape=(x,y,w,h,c,r=2)=>box(x,y,w,h,c,r);
+ g.save();g.beginPath();g.rect(0,0,150,83);g.clip();
+ // Curled striped tail
+ for(let z=0;z<2;z++)for(let j=0;j<46;j++){
+  let a=j*.070,x=106+Math.round(17*Math.sin(a)+j*.32+Math.sin(t*.004)*j*.13),y=83-Math.round(j*.69)+Math.round(5*Math.sin(a));
+  oval(x,y,7-z*2,7-z*2,z?(j>38?white:j%14<5?stripe:orange):outline)
+ }
+ // Chest
+ oval(75,84,32,24,outline);oval(75,84,30,22,shade);oval(75,84,27,21,orange);oval(75,85,19,19,white);
+ g.save();g.translate(0,bob);
+ // Ears and face silhouette
+ function ears(z){
+ for(let d of [-1,1]){
+  g.save();g.translate(75,0);g.scale(d,1);
+  for(let i=0;i<35;i++){
+   let x=31-Math.floor(i*.96),X=34+Math.floor(i*.13);
+   if(z===0)rect(x-2,15+i,X-x+4,1,outline);
+   else if(i>1){rect(x,15+i,X-x,1,i<5?light:orange);if(i>7&&i<30){rect(x+3,15+i,X-x-6,1,i>11?'#fa9370':stripe);rect(x+3,15+i,2,1,'#cc5e36')}}
+  }
+  g.restore()
+ }}
+ ears(0);oval(75,51,40,28,outline);oval(75,60,42,21,outline);oval(75,50,38,26,orange);oval(75,60,40,19,orange);ears(1);
+ oval(75,50,36,24,orange);oval(75,51,33,25,light);oval(75,54,35,25,orange);
+ // Tabby markings
+ for(let i=-1;i<=1;i++){
+  let x=75+i*10,h=i?8:11;for(let j=0;j<h;j++){let w=j<h-3?3:2;rect(x-w-i*j*.27,25+j+Math.abs(i)*2,w*2+1,1,'#e37220')}
+ }
+ for(let d of [-1,1]){
+  g.save();g.translate(75,0);g.scale(d,1);
+  rect(30,47,7,3,shade);rect(33,50,5,1,shade);rect(32,54,7,3,shade);
+  rect(25,34,5,2,light);rect(28,36,5,2,light);
+  g.restore()
+ }
+ // Cream cheeks and muzzle
+ oval(75,65,35,14,cream);oval(75,63,38,12,white);oval(75,65,33,13,white);oval(75,57,12,11,white);oval(75,53,7,10,white);oval(75,47,4,6,white);
+ for(let d of [-1,1]){
+  g.save();g.translate(75,0);g.scale(d,1);
+  oval(27,61,6,3,pink);rect(23,60,2,2,'#ffbc92');rect(27,60,2,2,'#ffbc92');
+  line(34,60,46,57,outline,2);line(34,65,45,68,outline,2);
+  if(t>blinkAt+140)blinkAt=t+2700+Math.random()*3200;
+  if(joy||concert||t>blinkAt){
+   if(t>blinkAt&&!joy&&!concert)rect(12,55,12,2,outline);
+   else{line(12,55,17,51,outline,3);line(17,51,22,55,outline,3);rect(15,51,6,2,outline)}
+  }else{
+   oval(17,53,5,6,'#45231f');oval(17,54,4,4,'#351e1a');rect(15,56,5,2,'#985439');
+   rect(d===1?14:17,49,4,4,'#fffdec');rect(d===1?18:14,54,2,2,'#fff9d1')
+  }
+  g.restore()
+ }
+ if(joy||concert){oval(75,65,4,5,outline);oval(75,67,3,2,'#f88469')}
+ rect(72,57,7,3,outline);rect(73,58,5,1,'#fa8b75');rect(74,60,3,2,outline);
+ line(75,60,72,63,outline,2);rect(69,63,4,2,outline);rect(68,61,2,3,outline);
+ line(75,60,78,63,outline,2);rect(78,63,4,2,outline);rect(81,61,2,3,outline);
+ g.restore();
+ g.restore();
+ // Red bow tie
+ for(let d of [-1,1]){
+  g.save();g.translate(75,Math.min(1,bob));g.scale(d,1);
+  for(let i=0;i<12;i++){let h=Math.round(3+i*.33);rect(i+2,82-h,1,2*h+1,outline);if(i<10)rect(i+2,84-h,1,2*h-3,i<4?'#bc3932':'#ea5038')}
+  rect(9,79,2,3,'#ff9671');g.restore()
+ }
+ oval(75,83,5,5,outline);oval(75,83,3,3,'#f9a328');rect(73,81,3,2,'#ffe88c');rect(74,84,3,1,deep);
+ for(let d of [-1,1]){
+  let elapsed=t-(d<0?lastLeft:lastRight),a=d<0?lPaw:rPaw,home=75+26*d;
+  let x=Math.round(a+(home-a)*Math.min(1,Math.max(0,elapsed-120)/190)),y=elapsed<123?86:81+Math.round(Math.sin(t*.003+d));
+  for(let z=0;z<2;z++){for(let i=0;i<=8;i++)oval(Math.round(home+(x-home)*i/8),Math.round(76+(y-76)*i/8),9-2*z,7-2*z,z?orange:outline)}
+  oval(x,y,10,7,outline);oval(x,y,8,5,cream);oval(x,y-1,8,4,white);rect(x-3,y+1,1,4,'#b46a42');rect(x+3,y+1,1,4,'#b46a42')
+ }
+ for(let i=0;i<4;i++){
+  let x=[9,21,129,138][i],y=[59,31,22,42][i]+Math.round(2*Math.sin(t*.003+i));
+  if(i===0||i===2){star(x,y,'#ac692d',4);star(x,y,'#fff18a',3);rect(x,y,1,1,'#fffdf0')}
+  else{let c=i===1?'#e96749':'#3ca994';oval(x,y,4,3,outline);rect(x+2,y-11,2,11,outline);rect(x+3,y-11,4,5,outline);rect(x+6,y-9,2,4,outline);oval(x,y,3,2,c);rect(x+3,y-10,1,10,c);rect(x+4,y-10,2,3,c);rect(x-1,y-1,2,1,'#ffde98')}
+ }
+}
+function paintKeys(t){
+ g=piano.getContext('2d');g.clearRect(0,0,188,46);
+ let pressed=t-last<170;
+ box(0,1,188,45,ink,4);box(2,3,184,40,'#a04e2d');box(3,4,182,35,'#d27d3f');rect(5,4,178,2,'#ffc473');
+ rect(9,7,170,34,'#713520');rect(12,6,164,34,'#421f19');rect(14,6,160,2,'#c95031');
+ for(let i=0;i<8;i++){
+  let x=14+i*20,on=pressed&&i===key,dy=on?2:0;
+  box(x,8,19,31,on?'#c88f4b':'#e9b577',1);
+  box(x,8,19,28+dy,on?(correct?'#77dfb5':'#ffcd63'):'#fff8db',1);rect(x,8,19,2,on?'#df9d4a':'#ffdf9e');rect(x+1,34+dy,17,1,on?'#ffffffaa':'#fff');
+  g.fillStyle=on?ink:'#ab764e';g.font='bold 8px Consolas,monospace';g.textAlign='center';g.fillText(i===7?'1':String(i+1),x+9,32+dy);if(i===7)rect(x+8,24+dy,2,1,'#ab764e')
+ }
+ for(let i of [1,2,4,5,6]){
+  let x=14+i*20-5;rect(x+1,8,11,17,'#50291f55');box(x,8,10,16,'#351f21',1);rect(x+1,8,8,13,'#573438');rect(x+2,9,1,10,'#8e5650');rect(x+2,20,6,1,'#935951')
+ }
+ for(let x of [6,181]){rect(x-1,10,3,26,'#984125');rect(x,10,1,26,'#ffba5c');for(let y of [12,34]){oval(x,y,2,2,deep);oval(x,y,1,1,'#ffcf71')}}
+ rect(6,41,176,1,'#f6a749')
+}
+function motes(t){
+ g=dust.getContext('2d');g.clearRect(0,0,W,H);
+ for(let i=1;i<=50;i++){let x=(i*97%W)+Math.sin(i+t*.0008)*3,y=(i*53+deskY-(t*.006)%deskY)%deskY;g.globalAlpha=.55+.4*Math.sin(i+t*.003);if(i%6)rect(x,y,1,1,'#fffdc7');else star(Math.round(x),Math.round(y),'#fffdda',2)}
+ if(W>258)for(let j=0;j<2;j++)for(let i=0;i<15;i++){g.globalAlpha=(15-i)/29;rect(W/2+115+j*7+Math.sin(t*.003-i*.46)*1.6,deskY-16-i,2,1,'#fffce1')}
+ g.globalAlpha=1
+}
+
+// 数字代表音级，0 是低音 sol，8 是高音 do。每对字符串分别是旋律和拍长。
+const twinkle=[['1155665','2222224','1144511'],['4433221','2222224','4411551']];
+const middle=[['5544332','2222224','5144115'],['5544332','2222224','5144115']];
+const joyA=['33455432','22222222','11551155'],joyB=['1123322','2222314','1155115'],joyC=['1123211','2222314','1155511'];
+const bellA=['33333335123','11211211114','11111111111'];
+const songs=[
+ ['小星星',132,[...twinkle,...middle,...twinkle]],
+ ['两只老虎',114,[['12311231','22222222','15111511'],['345345','224224','115115'],['565431','111122','441151'],['565431','111122','441151'],['101101','224224','151151']]],
+ ['伦敦桥',110,[['5654345','3122224','1111511'],['234345','224224','555111'],['5654345','3122224','1111511'],['2531','2248','5511']]],
+ ['欢乐颂',134,[joyA,joyB,joyA,joyC,['22312','22112','55115'],['34312','11112','15115'],['3432120','1111224','1555515'],joyA,joyC]],
+ ['铃儿响叮当',106,[bellA,['44444333','11111111','44441111'],['3322325','1111114','1155155'],bellA,['44444333','11111111','44441111'],['355421','111124','155551']]]
+].map(([name,bpm,phrases])=>{
+ let notes=[],bars=[],time=0;
+ for(const [digits,durs,chords] of phrases){
+  for(let j=0;j<digits.length;j+=7){
+   const size=digits.length-j===8?8:Math.min(7,digits.length-j);
+   bars.push({start:notes.length,size});
+   for(let i=j;i<j+size;i++){let d=30/bpm*Number(durs[i]);notes.push({n:Number(digits[i]),time,d,chord:Number(chords[i]),bar:bars.length-1});time+=d}
+   if(size===8)break
+  }
+ }
+ return {name,bpm,notes,bars,time}
+});
+let ctx,master,practiceBus,concertBus,music=null,tones=new Map(),lastTapTone=-1;
+const pitch=[55,60,62,64,65,67,69,71,72];
+function wake(){
+ try{
+  if(!ctx){
+   ctx=new (window.AudioContext||window.webkitAudioContext)();
+   master=ctx.createGain();master.gain.value=state.mute?0:.65;
+   practiceBus=ctx.createGain();concertBus=ctx.createGain();practiceBus.connect(master);concertBus.connect(master);
+   let limiter=ctx.createDynamicsCompressor();limiter.threshold.value=-10;limiter.knee.value=6;limiter.ratio.value=6;limiter.attack.value=.003;limiter.release.value=.19;master.connect(limiter);limiter.connect(ctx.destination)
+  }
+  if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+ }catch{}
+}
+// 用衰减速度不同的泛音、双弦和极短的击弦噪声合成琴音。
+function sample(midi){
+ if(tones.has(midi))return tones.get(midi);
+ const sr=24000,buf=ctx.createBuffer(1,sr*3,sr),a=buf.getChannelData(0),f=440*2**((midi-69)/12);
+ const harmonics=[1,.52,.24,.17,.085,.055,.04,.02];
+ for(let k=1;k<=8;k++){
+  let step=2*Math.PI*f*k*(1+.000075*k*k)/sr,detune=step*(1.0021+k*.00004),amp=harmonics[k-1]*.26,ratio=Math.exp(-(.86+f*.0015+(k-1)*.86)/sr);
+  for(let i=0;i<a.length&&amp>1e-5;i++){a[i]+=amp*(Math.sin(i*step)*.63+Math.sin(i*detune)*.37);amp*=ratio}
+ }
+ for(let i=0;i<a.length;i++){let hit=i<600?(Math.random()-.5)*.03*(1-i/600):0;a[i]=(a[i]+hit)*Math.min(1,i/64,(a.length-i)/2000)}
+ tones.set(midi,buf);return buf
+}
+function tone(midi,when,length,vol,concert=false){
+ if(!ctx||ctx.state!=='running'||state.mute)return;
+ const src=ctx.createBufferSource(),env=ctx.createGain();src.buffer=sample(midi);
+ const t=Math.max(ctx.currentTime,when);
+ env.gain.setValueAtTime(vol,t);env.gain.setValueAtTime(vol,t+length);env.gain.exponentialRampToValueAtTime(.0001,t+length+.38);
+ src.connect(env);env.connect(concert?concertBus:practiceBus);src.start(t);src.stop(t+length+.4);src.onended=()=>{src.disconnect();env.disconnect()}
+}
+function practiceTone(n,hit,auto){
+ if(!ctx)return;
+ let t=ctx.currentTime;if(t-lastTapTone<(auto?.21:.057))return;lastTapTone=t;
+ tone(pitch[n],t,hit?.48:.19,(hit?.94:.5)*(auto?.64:1)*(.94+Math.random()*.09))
+}
+function clock(){return ctx&&ctx.state==='running'?ctx.currentTime:performance.now()/1000}
+function pump(){
+ if(!music||document.hidden)return;
+ let m=music,s=songs[m.id],now=clock();
+ const running=ctx?.state==='running';if(m.wasRunning===running)m.elapsed+=Math.max(0,now-m.lastClock);
+ m.wasRunning=running;m.lastClock=now;
+ let t=m.elapsed;
+ while(m.sound<s.notes.length&&s.notes[m.sound].time<=t+.16){
+  const j=m.sound++,note=s.notes[j],at=now+note.time-t;
+  if(note.time<t-.22)continue;
+  tone(pitch[note.n],at,note.d*.92+.14,.92,true);
+  if(note.time+.001>=m.bassAt){
+   let root=[0,48,50,52,41,43][note.chord],beat=60/s.bpm;
+   tone(root,at,beat*1.3,.50,true);tone(root+7,at+beat*.5,beat*.8,.29,true);m.bassAt=note.time+beat*1.9
+  }
+ }
+ while(m.view<s.notes.length&&s.notes[m.view].time<=t+.015){
+  const n=s.notes[m.view++].n;keyPress(n,true);score();if(m.view%4===1)floatText('♫',true)
+ }
+ if(t>s.time+.45)finishMusic()
+}
+function silenceConcert(){
+ if(concertBus){const prev=concertBus;prev.gain.setTargetAtTime(0,ctx.currentTime,.022);setTimeout(()=>prev.disconnect(),220);concertBus=ctx.createGain();concertBus.connect(master)}
+}
+
+const KEY='orange.cat.piano.v1',LIMIT=14400;
+const defaults=()=>({id:0,pos:0,money:0,lv:[0,0,0,0],won:0,mute:false,at:Date.now(),miss:0,attempts:0,auto:true});
+let state=defaults(),canSave=true;
+try{let s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.lv)&&songs[s.id])state={...state,...s}}catch{canSave=false}
+let dialog='',acc=0,previous=performance.now(),saved=0,lastPaint=-1e3,toastJob,activated=false,feedback=0;
+const speed=()=>state.lv[0]*.8,earn=()=>1+state.lv[2],chance=()=>25+state.lv[1]*5,chain=()=>state.lv[3]*10;
+const cost=i=>Math.ceil([5,10,16,40][i]*[1.8,1.85,2.25,2.3][i]**state.lv[i]);
+const limit=[10,12,8,6],titles=['灵活猫爪','学习乐理','金色琴键','小鱼干'],art=['paw','book','gold','fish'];
+const amount=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=10000?(n/10000).toFixed(1)+'万':n.toLocaleString('en-US');
+const len=()=>songs[state.id].notes.length;
+function storeGame(){if(!canSave)return;state.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(state))}catch{canSave=false;toast('浏览器未允许存档，本次仅可临时试玩')}}
+function catchUp(){
+ const secs=Math.min(LIMIT,Math.max(0,(Date.now()-state.at)/1000));
+ if(!state.auto||secs<5||state.pos===len()||!speed())return 0;
+ const gain=Math.floor(secs*speed())*earn();
+ state.money+=gain;storeGame();return gain
+}
+function toast(str){clearTimeout(toastJob);$('toast').textContent=str;toastJob=setTimeout(()=>$('toast').textContent='',1850)}
+function floatText(str,good,coin=false){
+ const el=document.createElement('div');el.className='float'+(good?' hit':'');
+ let dir=(key<4?-1:1);let prior=$('fx').querySelector('[data-dir="'+dir+'"]');if(prior)prior.remove();el.dataset.dir=dir;
+ el.style.left=px(innerWidth/2-(side?76*u:0)+dir*u*(48+Math.random()*4)-u*10);
+ el.style.top=px((catBottom-16-Math.random()*13)*u);
+ if(coin)el.append(icon('coin'));el.append(str);$('fx').append(el);setTimeout(()=>el.remove(),870)
+}
+function score(){
+ const idx=music?music.id:state.id, s=songs[idx],p=music?music.view:state.pos,total=s.notes.length;
+ const active=music?Math.max(0,p-1):p;
+ const bar=s.bars[s.notes[Math.min(total-1,active)].bar];
+ const title=(music?'演奏 · ':'')+s.name;
+ if($('title').textContent!==title)$('title').replaceChildren(icon(music?'paw':'star'),title);
+ $('num').innerHTML='<b>'+p+'</b> / '+total;
+ $('progress').style.width=(100*p/total)+'%';
+ $('notes').replaceChildren();
+ for(let j=bar.start;j<bar.start+bar.size;j++){
+  const n=s.notes[j].n,cell=document.createElement('span');
+  cell.className='note '+(j===active?'next':j<active?'ok':'')+(n===8?' dot':n===0?' dot low':'');
+  cell.textContent=n===0?'5':n===8?'1':n;$('notes').append(cell)
+ }
+}
+function instructions(){
+ if(music){info.replaceChildren('小橘正在演奏');const skip=document.createElement('button');skip.id='skip';skip.textContent='结束演奏';skip.onclick=finishMusic;info.append(skip);return}
+ if(!state.attempts){info.replaceChildren(icon('hand'),'点击钢琴，帮小橘练琴');return}
+ if(!speed()){info.replaceChildren(icon('paw'),state.money>=5?'升级「灵活猫爪」开启自动练琴':'弹对就收集，弹错也有琴币');return}
+ info.replaceChildren(icon('paw'),(state.auto?'自动 '+Number(speed().toFixed(1))+' 次/秒':'自动已暂停')+'　·　命中率 '+chance()+'%')
+}
+function data(i){return ['每秒 '+Number(speed().toFixed(1))+' 次','命中率 '+chance()+'%','每次 +'+earn()+' 琴币','连奏率 '+chain()+'%'][i]}
+const cards=titles.map((name,i)=>{
+ const el=document.createElement('button');el.className='tile';el.innerHTML='<div class="line">'+name+'<span class="lv"></span></div><small></small><div class="price"></div>';el.prepend(icon(art[i]));shop.append(el);
+ el.onclick=()=>{
+  if(music||dialog||state.money<cost(i)||state.lv[i]>=limit[i])return;
+  state.money-=cost(i);state.lv[i]++;
+  if(i===0)state.auto=true;
+  toast(['小橘开始自己练琴啦！','更容易弹对了！','每次练习赚得更多！','命中后有机会连弹两个音！'][i]+' '+data(i));
+  if(ctx){tone(72,ctx.currentTime,.18,.57);tone(76,ctx.currentTime+.105,.26,.58)}
+  instructions();wallet();storeGame()
+ };
+ return el
+});
+function wallet(){
+ $('coins').textContent=amount(state.money);
+ cards.forEach((el,i)=>{
+  const max=state.lv[i]>=limit[i],lv=state.lv[i];
+  el.disabled=!!music||state.money<cost(i)||max;
+  if(el.dataset.level===String(lv))return;
+  el.dataset.level=lv;el.classList.toggle('max',max);el.querySelector('.lv').textContent='Lv.'+lv;
+  el.querySelector('small').textContent=data(i);
+  const desc=['每秒自动弹奏次数 +0.8','命中率 +5%','每次获得琴币 +1','命中后连奏概率 +10%'][i];
+  el.title=desc;el.setAttribute('aria-label',titles[i]+' '+data(i)+(max?' 满级':' 花费 '+cost(i)+' 琴币 '+desc));
+  let price=el.querySelector('.price');if(max)price.textContent='已满级';else price.replaceChildren(icon('coin'),amount(cost(i)))
+ })
+}
+function attempt(auto){
+ if(dialog||music||state.pos>=len())return;
+ const target=songs[state.id].notes[state.pos].n;
+ const hit=state.attempts===0||state.miss>=5||Math.random()*100<chance();
+ let n=target;if(!hit)do{n=1+Math.floor(Math.random()*8)}while(n===target);
+ state.money+=earn();state.attempts++;state.miss=hit?0:state.miss+1;
+ keyPress(n,hit);practiceTone(n,hit,auto);
+ const double=hit&&state.pos+1<len()&&Math.random()*100<chain();
+ if(performance.now()-feedback>(auto?380:90)||hit){
+  floatText(double?'连奏 +2':hit?'命中 ♪':'+'+earn(),hit,!hit);feedback=performance.now()
+ }
+ if(hit){
+  state.pos+=double?2:1;score();
+  if(double){let extra=songs[state.id].notes[state.pos-1].n,stamp=last;if(ctx)tone(pitch[extra],ctx.currentTime+.098,.36,.55);setTimeout(()=>{if(last===stamp)keyPress(extra,true)},98)}
+ }
+ if(state.attempts===1||state.money===5)instructions();
+ wallet();
+ if(state.pos>=len()){
+  if(state.id===state.won){state.won++;state.money+=50*(state.id+1);toast('首次学会 · 奖励 '+50*(state.id+1)+' 琴币')}
+  storeGame();if(!activated){score();wallet();win()}else beginMusic(state.id,true)
+ }
+}
+function beginMusic(id,reward){
+ hide();wake();
+ const t=clock();music={id,reward,elapsed:-.6,lastClock:t,wasRunning:ctx?.state==='running',view:0,sound:0,bassAt:0};wallet();score();instructions();$('book').disabled=true;$('settings').disabled=true;
+}
+function finishMusic(){
+ if(!music)return;
+ const reward=music.reward;music=null;silenceConcert();$('book').disabled=false;$('settings').disabled=false;score();instructions();wallet();
+ if(reward||state.pos===len())win();else album()
+}
+function next(){
+ hide();state.id=(state.id+1)%songs.length;state.pos=state.miss=acc=0;
+ if(state.won===songs.length&&state.id===0)toast('返场练习 · 已保留全部曲谱和升级');
+ score();instructions();wallet();storeGame()
+}
+function behind(lock){for(let node of [document.querySelector('header'),play,info,shop])node.inert=lock}
+function hide(){behind(false);dialog='';$('overlay').hidden=true;previous=performance.now();$('pop').replaceChildren()}
+function modal(type,title,markup,closable=true){
+ behind(true);dialog=type;$('overlay').hidden=false;$('pop').innerHTML=(closable?'<button id="close" aria-label="关闭">×</button>':'')+'<h2 id="heading"></h2>'+markup;
+ $('heading').append(icon(type==='album'?'book':type==='win'?'star':'paw'),title);
+ if(closable)$('close').onclick=closeModal
+}
+function closeModal(){if(dialog==='win')return;if(dialog==='reset')return settings();hide();if(state.pos===len())win()}
+function win(){
+ const end=state.id===songs.length-1;
+ modal('win',end?'小橘的毕业音乐会':'学会新曲子啦！','<p>《'+songs[state.id].name+'》 · '+len()+' 个音符全部收集</p><p>'+(end?'五首都学会了，可以在曲谱里点歌啦。':'下一首《'+songs[state.id+1].name+'》')+'</p><div class="actions"><button class="btn second" id="again">再听一次</button><button class="btn" id="next">'+(end?'返场练习':'下一首')+'</button></div>',false);
+ $('again').onclick=()=>beginMusic(state.id,true);$('next').onclick=next;
+}
+function album(){
+ modal('album','我的曲谱　'+state.won+' / 5','<div id="list"></div><p>完成练习后，可以随时点歌。</p>');
+ songs.forEach((s,i)=>{
+  const row=document.createElement('div');row.className='song';row.append(icon(i<state.won?'star':'book'),s.name);
+  if(i<state.won){
+   const btn=document.createElement('button');btn.className='btn';btn.textContent='演奏';btn.onclick=()=>beginMusic(i,false);row.append(btn)
+  }else{
+   const el=document.createElement('small');el.textContent=i===state.id?'练习中 · '+state.pos+'/'+len():'待解锁';row.append(el)
+  }
+  $('list').append(row)
+ })
+}
+function settings(){
+ modal('settings','小橘的琴房','<div style="text-align:left"><p>点击小橘、琴键或按空格，随机试弹一次。弹中黄色音符就记入乐谱，连续失误五次后下次必中。</p><p>每次都赚琴币。升级猫爪可自动练琴，升级小鱼干有机会一次记下两个音。每首曲子首次完成还有额外琴币。</p><p>进度保存在本浏览器。离线最多积累 4 小时琴币，回到琴房再继续收集音符。</p></div><div class="actions"><button class="btn second" id="reset">清空进度</button><button class="btn" id="auto">'+(state.auto?'暂停自动':'恢复自动')+'</button></div>');
+ $('auto').onclick=()=>{state.auto=!state.auto;storeGame();instructions();hide();if(!speed())toast('升级灵活猫爪后生效')};
+ $('reset').onclick=()=>{
+  modal('reset','清空进度？','<p>琴币、曲谱和所有升级都会清空。<br>此操作无法撤销。</p><div class="actions"><button class="btn second" id="cancel">取消</button><button class="btn" id="confirm">重新开始</button></div>');
+  $('cancel').onclick=settings;$('confirm').onclick=()=>{state={...defaults(),mute:state.mute};acc=0;hide();storeGame();score();instructions();wallet();$('fx').replaceChildren();toast('从第一颗小星星开始！')}
+ }
+}
+function soundIcon(){
+ $('sound').replaceChildren(icon(state.mute?'mute':'ear'));$('sound').title=state.mute?'开启声音':'静音';$('sound').setAttribute('aria-label',$('sound').title)
+}
+function enable(){activated=true;wake()}
+document.addEventListener('pointerdown',enable,true);
+let spaceHeld=false;
+document.addEventListener('keyup',e=>{if(e.code==='Space'&&spaceHeld){e.preventDefault();spaceHeld=false}});
+document.addEventListener('keydown',e=>{
+ if(e.repeat&&(e.code==='Space'||e.code==='Enter')){e.preventDefault();return}
+ if(e.key==='Escape'){if(dialog)closeModal();else if(music)finishMusic();return}
+ if(e.code==='Space'&&!dialog&&!music){e.preventDefault();spaceHeld=true;document.activeElement?.blur();enable();attempt(false)}
+ else if(e.key==='Enter')enable()
+});
+play.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();attempt(false)});
+play.onclick=e=>{if(!e.detail){enable();attempt(false)}};
+$('logo').append(icon('logo'));$('token').append(icon('coin'));$('book').append(icon('book'),Object.assign(document.createElement('span'),{textContent:'曲谱'}));$('settings').append(icon('gear'));
+$('book').onclick=album;$('settings').onclick=settings;
+$('sound').onclick=()=>{
+ state.mute=!state.mute;soundIcon();if(ctx)master.gain.setTargetAtTime(state.mute?0:.65,ctx.currentTime,.01);
+ if(!state.mute&&ctx&&!music)tone(72,ctx.currentTime,.34,.65);storeGame()
+};
+$('overlay').onclick=e=>{if(e.target===$('overlay'))closeModal()};
+function frame(t){
+ if(!document.hidden){
+  const dt=Math.min(.5,Math.max(0,t-previous)/1000);
+  if(!music&&!dialog&&state.auto){
+   acc+=dt*speed();while(acc>=1&&!music){acc--;attempt(true)}
+  }
+  if(music)pump();
+  if(t-lastPaint>31||last>lastPaint){motes(t);paintKeys(t);paintCat(t);lastPaint=t}
+  if(t-saved>2000){storeGame();saved=t}
+ }
+ previous=t;requestAnimationFrame(frame)
+}
+function welcome(){
+ let gift=catchUp();if(gift){wallet();toast('小橘离线赚了 '+amount(gift)+' 琴币')}
+ if(!canSave)toast('未开启本地存储，进度仅本次有效')
+}
+window.addEventListener('resize',layout);
+window.addEventListener('pagehide',()=>{if(!document.hidden)storeGame()});
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){storeGame();if(ctx)ctx.suspend().catch(()=>{})}
+ else{previous=performance.now();if(music)music.lastClock=clock();if(!music)welcome();if(ctx&&activated)wake()}
+});
+layout();soundIcon();welcome();wallet();instructions();score();
+if(state.pos===len())win();
+else if(speed()&&state.auto){info.replaceChildren(icon('hand'),'自动练琴中 · 点击开启琴声');document.addEventListener('pointerdown',()=>setTimeout(instructions,0),{once:true})}
+requestAnimationFrame(frame);
+</script></body></html>
